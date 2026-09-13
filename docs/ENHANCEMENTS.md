@@ -115,6 +115,10 @@ reconstructed, so native activation limits can still produce pop-in. No claim
 is made that all campaign scenes support expansion; unknown layouts retain
 native width.
 
+Tracked as [issue #1: objects still cull at the original view bounds](https://github.com/mstan/WarioLandVirtualBoyRecomp/issues/1).
+The owner explicitly deferred investigation and implementation beyond this
+completed milestone.
+
 ![The shared Mods menu and aspect control](launcher-widescreen.png)
 
 ## Validation
