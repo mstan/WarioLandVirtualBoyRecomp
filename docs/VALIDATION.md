@@ -56,6 +56,11 @@ Build: MinGW GCC 15.2, Release optimization, recomp-ui enabled, TCP and CPU
 trace enabled. Production stripping is a separate build option; this validation
 applies to the developer executable identified above.
 
+The build helper stages `SDL2.dll` beside the executable. A final standalone
+launcher check passed all four UI views with `PATH` restricted to Windows and
+System32 (`validation/launcher-standalone-01/report.json`), confirming that the
+built game does not require the compiler toolchain on the player's PATH.
+
 Generation discovers 27,136 native regions and 299,552 instruction entries
 without game-specific seeds. The body code is partitioned into 37 C sources;
 the shared dispatch maps exact guest PCs across them. The framework fixes

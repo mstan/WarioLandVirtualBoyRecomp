@@ -18,7 +18,7 @@ if(!$Framework) { $Framework=Join-Path $projectRoot 'vbrecomp' }
 if(!$Ui) { $Ui=Join-Path $projectRoot 'recomp-ui' }
 if(!$Oracle) { $Oracle=Join-Path $projectRoot 'beetle-vb' }
 foreach($path in @($Rom,$Framework,$Python,(Join-Path $Toolchain 'cmake.exe'),(Join-Path $Toolchain 'ninja.exe'),
-    (Join-Path $Toolchain 'gcc.exe'),(Join-Path $Toolchain 'g++.exe'))) {
+    (Join-Path $Toolchain 'gcc.exe'),(Join-Path $Toolchain 'g++.exe'),(Join-Path $Toolchain 'SDL2.dll'))) {
     if(!(Test-Path -LiteralPath $path)) { throw "Missing dependency: $path" }
 }
 if(!$NoUi -and !(Test-Path -LiteralPath (Join-Path $Ui 'recomp_ui.cmake'))) {
@@ -55,5 +55,6 @@ try {
         ('-DVBRECOMP_CPUHOOK='+$(if($Production){'OFF'}else{'ON'})))
     Invoke-Native (Join-Path $Toolchain 'cmake.exe') $options
     Invoke-Native (Join-Path $Toolchain 'cmake.exe') @('--build',$buildPath,'--parallel','8')
+    Copy-Item -LiteralPath (Join-Path $Toolchain 'SDL2.dll') -Destination (Join-Path $buildPath 'vbrecomp/runtime/SDL2.dll') -Force
     Invoke-Native (Join-Path $Toolchain 'ctest.exe') @('--test-dir',$buildPath,'--output-on-failure')
 } finally { $env:PATH=$previousPath }
