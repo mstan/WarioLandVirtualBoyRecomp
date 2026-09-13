@@ -8,6 +8,11 @@ The default preserves the original red graphics, 384 x 224 view, gameplay and
 audio. Optional **Full color** and **Adaptive widescreen** packages are available
 in the shared launcher's Mods menu. Both are experimental and default off.
 
+The current milestone is **complete for now**. Color remains an early art pass
+with incomplete campaign coverage. Widescreen is further along in the tested
+scenes, but also remains experimental; native entity activation and untested
+scenes still limit its coverage.
+
 <p>
   <img src="docs/color-title.png" alt="Optional color on the Wario Land title screen" width="49%">
   <img src="docs/color-widescreen.png" alt="Wario Land in color with an expanded gameplay view" width="100%">
@@ -18,6 +23,14 @@ in the shared launcher's Mods menu. Both are experimental and default off.
 Requirements: Windows x64, Git, Python 3.11+, and MSYS2 at `C:\msys64` with
 MinGW GCC, CMake, Ninja and SDL2. Initialize the pinned dependencies with
 `git submodule update --init --recursive`.
+
+This private project pins its Wario-specific framework revision in the private
+`mstan/WarioLandVirtualBoyRecomp-vbrecomp` companion repository. Cloning requires
+access to both repositories; recomp-ui uses its published upstream revision.
+
+```powershell
+git clone --recurse-submodules git@github.com:mstan/WarioLandVirtualBoyRecomp.git
+```
 
 ```powershell
 .\tools\build.ps1 -Rom 'C:\Games\Virtual Boy Wario Land (Japan, USA).vb'

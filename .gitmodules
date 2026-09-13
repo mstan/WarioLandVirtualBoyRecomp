@@ -1,6 +1,6 @@
 [submodule "vbrecomp"]
 	path = vbrecomp
-	url = https://github.com/mstan/vbrecomp.git
+	url = git@github.com:mstan/WarioLandVirtualBoyRecomp-vbrecomp.git
 [submodule "recomp-ui"]
 	path = recomp-ui
-	url = https://github.com/mstan/recomp-ui.git
+	url = https://github.com/RetroPortingToolKit/recomp-ui.git

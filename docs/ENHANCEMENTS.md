@@ -1,5 +1,12 @@
 # Optional color and adaptive widescreen
 
+The owner accepted this milestone as complete for now on 2026-09-13. **Color
+and widescreen remain experimental**, including in the package manifests and
+shared launcher. Color needs further art direction and campaign coverage;
+widescreen has held up better in the tested scenes, with the native entity
+activation and scene-coverage limits described below. Future refinement is
+separate from this completed milestone.
+
 Both features use the existing recomp-ui Mods menu, default off, and can be
 selected independently. Build packages with the game, then use
 `tools/play.ps1 -Color on -Widescreen adaptive` or install the `.vbmod` files
