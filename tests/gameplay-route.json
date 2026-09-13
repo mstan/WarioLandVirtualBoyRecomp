@@ -1,0 +1,129 @@
+[
+  {
+    "frames": 600,
+    "pad": 0,
+    "label": "precautions"
+  },
+  {
+    "frames": 10,
+    "pad": 4096
+  },
+  {
+    "frames": 180,
+    "pad": 0,
+    "label": "alignment"
+  },
+  {
+    "frames": 10,
+    "pad": 4096
+  },
+  {
+    "frames": 180,
+    "pad": 0,
+    "label": "automatic-pause-setting"
+  },
+  {
+    "frames": 10,
+    "pad": 4096
+  },
+  {
+    "frames": 180,
+    "pad": 0,
+    "label": "title-animation"
+  },
+  {
+    "frames": 10,
+    "pad": 4096
+  },
+  {
+    "frames": 180,
+    "pad": 0,
+    "label": "title-screen"
+  },
+  {
+    "frames": 10,
+    "pad": 4096
+  },
+  {
+    "frames": 180,
+    "pad": 0,
+    "label": "brightness-and-pause-options"
+  },
+  {
+    "frames": 10,
+    "pad": 4096
+  },
+  {
+    "frames": 180,
+    "pad": 0,
+    "label": "opening-scene"
+  },
+  {
+    "frames": 10,
+    "pad": 4096
+  },
+  {
+    "frames": 180,
+    "pad": 0,
+    "label": "opening-cutscene"
+  },
+  {
+    "frames": 10,
+    "pad": 4096
+  },
+  {
+    "frames": 180,
+    "pad": 0,
+    "label": "first-stage-entry"
+  },
+  {
+    "frames": 100,
+    "pad": 256,
+    "label": "walk-right"
+  },
+  {
+    "frames": 30,
+    "pad": 260,
+    "label": "jump-right"
+  },
+  {
+    "frames": 70,
+    "pad": 256,
+    "label": "land-and-walk"
+  },
+  {
+    "frames": 40,
+    "pad": 264,
+    "label": "attack-right"
+  },
+  {
+    "frames": 90,
+    "pad": 256,
+    "label": "advance"
+  },
+  {
+    "frames": 30,
+    "pad": 260,
+    "label": "second-jump"
+  },
+  {
+    "frames": 90,
+    "pad": 256,
+    "label": "walk"
+  },
+  {
+    "frames": 40,
+    "pad": 512,
+    "label": "turn-left"
+  },
+  {
+    "frames": 20,
+    "pad": 516,
+    "label": "jump-left"
+  },
+  {
+    "frames": 100,
+    "pad": 0,
+    "label": "idle"
+  }
+]

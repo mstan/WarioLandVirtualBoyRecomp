@@ -1,0 +1,185 @@
+{
+  "scope": "Stock Japanese/USA ROM; native red, 384x224; boot/intro/first-stage route to frame2730. No full-game or enhancement claim.",
+  "native_oracle": {
+    "a_mode": "native",
+    "b_mode": "oracle",
+    "planes": [
+      "cpu",
+      "wram",
+      "sram",
+      "vram",
+      "vip",
+      "devices",
+      "video",
+      "video_right",
+      "presented",
+      "audio"
+    ],
+    "rom_sha256": "abfb74c94c07808d368139db2e875cd91608f95e4ab892ac9b9d0442214c7198",
+    "runtime_sha256": "ceeb5402b07e56d15e6cbbbcfcc9cbdc33985d4aeb2dedd8aaf0ccd50318bbb5",
+    "checkpoints": 27,
+    "first_divergence": null,
+    "byte_audits": 189,
+    "oracle_sha256": "7fa0856aa70b7d5a974b2e8e7c8549fef6f11827e306a99aec786e144948ea8e",
+    "a_execution": {
+      "ok": true,
+      "id": 3842,
+      "mode": 1,
+      "interpreted": 0,
+      "fallback": 0,
+      "native_entries": 6173757,
+      "first_fallback_pc": 0,
+      "last_fallback_pc": 0,
+      "native_instructions": 496082918,
+      "stopped": 0
+    },
+    "passed": true
+  },
+  "window": {
+    "passed": true,
+    "checks": [
+      "Verified ROM launches through the shared Play button",
+      "window keyboard press and release reaches controller",
+      "window presentation matches faithful framebuffer at gameplay checkpoint",
+      "Escape opens shared pause UI and holds CPU state",
+      "Escape closes UI, physical input resumes and guest advances"
+    ],
+    "runtime_sha256": "ceeb5402b07e56d15e6cbbbcfcc9cbdc33985d4aeb2dedd8aaf0ccd50318bbb5",
+    "exit": 0
+  },
+  "saves": {
+    "passed": true,
+    "checks": [
+      "Cartridge-created SRAM published byte-for-byte on clean exit",
+      "Fresh process loads exact 64 KiB battery file before execution",
+      "Boot with existing battery data and second clean save succeed"
+    ],
+    "rom_sha256": "abfb74c94c07808d368139db2e875cd91608f95e4ab892ac9b9d0442214c7198",
+    "exe_sha256": "ceeb5402b07e56d15e6cbbbcfcc9cbdc33985d4aeb2dedd8aaf0ccd50318bbb5",
+    "execution": {
+      "ok": true,
+      "id": 3670,
+      "mode": 0,
+      "interpreted": 0,
+      "fallback": 0,
+      "native_entries": 6173757,
+      "first_fallback_pc": 0,
+      "last_fallback_pc": 0,
+      "native_instructions": 496082918,
+      "stopped": 0
+    },
+    "save_sha256": "94f9a38d420b1ea5e01bae4c8b719973aa08b5c32134a55b00e213d6a4b42a03",
+    "nonzero_bytes": 394
+  },
+  "debugger": {
+    "passed": true,
+    "checks": {
+      "hybrid": [
+        "advertised protocol and supported controls",
+        "fragmentation, CRLF, pipelining and IDs",
+        "hardware input mask round trip",
+        "single/multiple instruction step and breakpoint",
+        "exact frame advance and stable pause",
+        "continuous trace eviction, absolute indexing and version",
+        "full WRAM/SRAM reads and paused writes",
+        "large response backpressure and following request",
+        "invalid request isolation and reconnect",
+        "clean acknowledged quit"
+      ],
+      "interpreter": [
+        "advertised protocol and supported controls",
+        "fragmentation, CRLF, pipelining and IDs",
+        "hardware input mask round trip",
+        "single/multiple instruction step and breakpoint",
+        "exact frame advance and stable pause",
+        "continuous trace eviction, absolute indexing and version",
+        "full WRAM/SRAM reads and paused writes",
+        "large response backpressure and following request",
+        "invalid request isolation and reconnect",
+        "clean acknowledged quit"
+      ],
+      "oracle": [
+        "advertised protocol and supported controls",
+        "fragmentation, CRLF, pipelining and IDs",
+        "hardware input mask round trip",
+        "exact frame advance and stable pause",
+        "continuous trace eviction, absolute indexing and version",
+        "full WRAM/SRAM reads and paused writes",
+        "large response backpressure and following request",
+        "invalid request isolation and reconnect",
+        "clean acknowledged quit"
+      ],
+      "saves": [
+        "64KiB save round trip across processes",
+        "truncated save rejected without overwrite"
+      ]
+    }
+  },
+  "mario_regression": {
+    "a_mode": "hybrid",
+    "b_mode": "oracle",
+    "planes": [
+      "cpu",
+      "wram",
+      "sram",
+      "vram",
+      "vip",
+      "devices",
+      "video",
+      "video_right",
+      "presented",
+      "audio"
+    ],
+    "rom_sha256": "5dc5e6b5d5f538f56b3b9727db1c7931d9dfe1bbd0743f698897e0fd90e70101",
+    "runtime_sha256": "ea1bbe7bb2decf1b79c67ee86c797529fc692e302444402e9043b7e8d18f4d31",
+    "checkpoints": 15,
+    "first_divergence": null,
+    "byte_audits": 105,
+    "oracle_sha256": "7fa0856aa70b7d5a974b2e8e7c8549fef6f11827e306a99aec786e144948ea8e",
+    "a_execution": {
+      "ok": true,
+      "id": 1421,
+      "mode": 0,
+      "interpreted": 0,
+      "fallback": 0,
+      "native_entries": 1680785,
+      "first_fallback_pc": 0,
+      "last_fallback_pc": 0,
+      "native_instructions": 185445402,
+      "stopped": 0
+    },
+    "passed": true
+  },
+  "gates": {
+    "determinism": true,
+    "reference_determinism": true,
+    "bridge": true,
+    "oracle_determinism": true,
+    "passed": true,
+    "frames": 10,
+    "injected_fault_detected": true
+  },
+  "codegen": {
+    "rom_sha256": "abfb74c94c07808d368139db2e875cd91608f95e4ab892ac9b9d0442214c7198",
+    "functions": 27136,
+    "instructions": 299552,
+    "body_units": 37,
+    "unit_instruction_target": 8192,
+    "seed_count": 0,
+    "initial_body_characters": 1883374315,
+    "initial_instructions": 3990330,
+    "contiguous_body_characters_before_partition": 142924251
+  },
+  "ctest": {
+    "passed": 6,
+    "failed": 0
+  },
+  "python_tests": {
+    "ran": 89,
+    "passed": 84,
+    "skipped_optional_oracle": 5
+  },
+  "wrong_rom_rejected": true,
+  "framework_commit": "3ccf7d0b0c0e3f10900c42b8e2fc95fa9e7d9e51",
+  "ui_commit": "bca0bcc3949ef6f9bbb6b7b021b1ba50c13db4cb"
+}

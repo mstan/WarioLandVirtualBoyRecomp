@@ -1,0 +1,52 @@
+[
+  {
+    "frames": 600,
+    "pad": 0,
+    "label": "precautions"
+  },
+  {
+    "frames": 10,
+    "pad": 4096
+  },
+  {
+    "frames": 180,
+    "pad": 0,
+    "label": "alignment"
+  },
+  {
+    "frames": 10,
+    "pad": 4096
+  },
+  {
+    "frames": 180,
+    "pad": 0,
+    "label": "automatic-pause-setting"
+  },
+  {
+    "frames": 10,
+    "pad": 4096
+  },
+  {
+    "frames": 180,
+    "pad": 0,
+    "label": "title-animation"
+  },
+  {
+    "frames": 10,
+    "pad": 4096
+  },
+  {
+    "frames": 180,
+    "pad": 0,
+    "label": "title-screen"
+  },
+  {
+    "frames": 10,
+    "pad": 4096
+  },
+  {
+    "frames": 180,
+    "pad": 0,
+    "label": "brightness-and-pause-options"
+  }
+]

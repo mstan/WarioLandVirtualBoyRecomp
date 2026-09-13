@@ -1,0 +1,36 @@
+cmake_minimum_required(VERSION 3.20)
+project(WarioLandVirtualBoyRecomp VERSION 0.1.0 LANGUAGES C CXX)
+include(CTest)
+set(VBRECOMP_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/vbrecomp" CACHE PATH "vbrecomp checkout")
+set(RECOMP_UI_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/recomp-ui" CACHE PATH "recomp-ui checkout")
+option(WARIO_LAND_UI "Build the shared launcher and settings" ON)
+if(NOT EXISTS "${VBRECOMP_ROOT}/CMakeLists.txt")
+    message(FATAL_ERROR "Initialize dependencies with git submodule update --init --recursive, or set VBRECOMP_ROOT.")
+endif()
+set(VBRECOMP_GAME wario_land CACHE STRING "Generated cartridge module" FORCE)
+if(WARIO_LAND_UI)
+    if(NOT EXISTS "${RECOMP_UI_ROOT}/recomp_ui.cmake")
+        message(FATAL_ERROR "Initialize recomp-ui with git submodule update --init --recursive, or set RECOMP_UI_ROOT.")
+    endif()
+    set(RECOMP_UI_ENABLE_MODS ON CACHE BOOL "Mod catalog" FORCE)
+    include("${RECOMP_UI_ROOT}/recomp_ui.cmake")
+endif()
+add_subdirectory("${VBRECOMP_ROOT}" vbrecomp)
+target_compile_definitions(vb-runtime PRIVATE
+    VB_GAME_ID="wario-land"
+    VB_GAME_TITLE="Virtual Boy Wario Land Recompiled"
+    VB_GAME_SHA256="abfb74c94c07808d368139db2e875cd91608f95e4ab892ac9b9d0442214c7198"
+    VB_GAME_CRC32=0x133E9372u)
+set_target_properties(vb-runtime PROPERTIES OUTPUT_NAME WarioLandVirtualBoyRecomp)
+if(WARIO_LAND_UI)
+    add_custom_target(wario-land-assets
+        COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:vb-runtime>/assets/img"
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            "${CMAKE_CURRENT_SOURCE_DIR}/assets/boxart.tga"
+            "$<TARGET_FILE_DIR:vb-runtime>/assets/img/boxart.tga"
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            "${CMAKE_CURRENT_SOURCE_DIR}/assets/NOTICE.md"
+            "$<TARGET_FILE_DIR:vb-runtime>/assets/GAME-ART-NOTICE.md"
+        VERBATIM)
+    add_dependencies(vb-runtime wario-land-assets)
+endif()
