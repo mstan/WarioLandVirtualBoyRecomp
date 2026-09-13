@@ -1,0 +1,15 @@
+1 fff8e7 ivory
+2 ffdf38 yellow
+3 b56aff purple
+4 ffbe8a skin
+5 72aaff blue
+6 60d9ba teal
+7 d8a06a earth
+8 8fd36a leaf
+9 bccde5 silver
+10 ffa14a orange
+11 ff9bca pink
+12 ff666b red
+13 b4b4b0 stone
+14 7589cc slate
+15 f4d58b sand

@@ -1,0 +1,130 @@
+# Optional color and adaptive widescreen
+
+Both features use the existing recomp-ui Mods menu, default off, and can be
+selected independently. Build packages with the game, then use
+`tools/play.ps1 -Color on -Widescreen adaptive` or install the `.vbmod` files
+beside the executable from the launcher. Press Play to commit selections.
+Closing the launcher before Play discards that launcher's pending changes.
+
+The packages contain palette/material data and manifests. Their renderer
+providers are compiled into the game executable. The ROM, generated cartridge
+code, original sprite sheets and private captures are not distributed.
+
+![Full color and expanded gameplay at frame 2480](color-widescreen.png)
+
+## Color
+
+`src/color_mod.cpp` registers `wario-land.full-color` using the shared
+`video.renderer` resource. Each original texel supplies a CHR fingerprint,
+unflipped UV, map and BG/OBJ identity. Those select an authored 8x8 color mask;
+palette selection does not depend on where the sprite happens to be on screen.
+Native black pixels remain black, and the maximum RGB channel retains the
+exact original per-eye LED intensity, including fades and column brightness.
+Source flips and stereo separation remain in the original rasterizer.
+
+`mods/color/materials.txt` contains 8,631 material records. The current Wario
+palette includes yellow clothing, purple overalls, skin and ivory gloves.
+Terrain, hazards, hearts, money, keys and text have separate colors. Authoring
+used 108 native captures plus 198 paired-eye pose descriptors from the original
+normal/small animation banks, yielding 524 player tile fingerprints. The
+palette is an original interpretation; it is not a recovered official palette.
+
+`tools/player_catalog.py` decodes the original paired OAM templates and tile
+index lists. Native code at `FFF31092` gathers tiles from WRAM `10D8`, using
+the list pointer at `1010`, into `28D8`; `FFF3102C` copies selected tiles into
+CHR slots 0..63. Captured banks include animation variants. A diagnostic
+comparison matched the live CHR gather list in 77 of 83 dense gameplay
+captures; six fall between list updates and the corresponding CHR copy.
+
+`tools/explore_video.py` captures source attribution and native banks;
+`tools/render_art.py` creates private labeled atlases. `tools/author_color.py`
+uses those captures and the pose catalog to emit the committed masks. Its
+terrain and pose geometry rules are offline authoring aids, not runtime
+screen bands. `tools/build_mods.py` produces deterministic packages.
+
+Coverage is the introduction and first-stage material banks, including the
+captured normal/small Wario variants. Later or unrecognized artwork remains
+readable ivory. At frame 3210, 1,593 left-eye and 1,626 right-eye visible pixels
+use that fallback in the next interior. The whole campaign and every power-up
+have not been visually reviewed.
+
+## Widescreen
+
+`src/widescreen_mod.cpp` registers `wario-land.adaptive-view` using the separate
+`video.viewport` resource. Width remains on the original pixel grid at 224
+pixels high. Adaptive uses the actual per-eye window aspect, including stacked
+stereo. Width is even, at least 384 and at most 2048. Fixed 16:9, 21:9 and 32:9
+produce widths 398, 522 and 796. SDL scales uniformly and letterboxes any
+remaining mismatch. Native-width and unrecognized scenes retain stock framing.
+
+Wario Land streams only a working window into its rolling 512-pixel BG maps.
+Repeating that window would duplicate terrain in the margins. Instead the
+provider observes native stage setup at `FFF555F2` and the original streaming
+descriptor stores, then captures original level descriptors beside each VIP
+eight-row snapshot. Mutable WRAM layout copies are frozen in the same snapshot;
+immutable cartridge layouts remain borrowed ROM data. Native queue builders
+`FFF56036` and `FFF5612C` establish the original 2x2/4x4 metatile order.
+
+Beyond a submitted normal BG world's horizontal bounds, the shared
+`outside_cell` callback resolves the original level-layout byte and metatile
+cell. Rendering uses captured CHR, native palettes and flips. Out-of-level
+coordinates are transparent. The presentation camera stays within the level
+bounds where possible and centers a room narrower than the selected view.
+HUD sections anchor left, center and right; eye parallax is preserved.
+
+The original CPU, collision camera, object activation and input behavior are
+unchanged. Submitted objects and affine hazards can appear in the expanded
+margins. Entities culled before the original game submits them are not
+reconstructed, so native activation limits can still produce pop-in. No claim
+is made that all campaign scenes support expansion; unknown layouts retain
+native width.
+
+![The shared Mods menu and aspect control](launcher-widescreen.png)
+
+## Validation
+
+The compact machine-readable record is
+[enhancements-summary.json](enhancements-summary.json). Detailed captures stay
+under ignored `validation/`.
+
+| Check | Result |
+|---|---|
+| Stock/enhanced native process comparison | 35 checkpoints through frame 3210, all nine CPU/memory/device/raw-eye/audio planes equal |
+| Native execution | 582,358,354 instructions per process; zero interpreted instructions, fallback or stops |
+| VIP replay | Both eyes exactly match original RGB at width 384 at every checkpoint |
+| Color composition | Every presented pixel matches its material/UV palette and original maximum-channel intensity |
+| Preference and restore checks | Default off, both enabled, independent selections and persisted off all pass |
+| SRAM round trip | Fresh process loads exact cartridge-created 64 KiB save |
+| Real launcher and SDL | Play, keyboard press/release, stacked stereo, pause/resume and five actual client resizes pass |
+| Shared runtime CTest | 6/6 pass, including original-cell provenance, camera shift and varying per-eye CT groups |
+
+The 35-checkpoint route includes intro/title, first-stage movement and jumps,
+scrolling, small Wario and a fade into the next interior. The separate stock
+baseline previously passed an independent Beetle comparison; this enhancement
+run compares against that baseline executable, not a new direct Beetle run.
+Full-campaign playthrough and production packaging remain outside this proof.
+
+Tested developer executable (Release optimization, TCP/trace enabled):
+`7ff6b01ae2bebedca02eff6b0dcf81dd69808b6726c687815b93a15f912e2854`.
+Framework revision: `1dac7603074cf8d69f7ce96ff84936ee9d2257f4`.
+
+Packages, version 0.1.0:
+
+- Color: `228bac5f362bebb14956b1c125e7473c92decc1ddbb1356a7fd9f57f07b9f32d`.
+- Widescreen: `bffb2a80ac9cd0d5c12ea81ab6eaf3ab965795e3e5ce016bee9723df29c6e0b2`.
+
+To reproduce with native Windows Python, keep the validated stock executable
+available as the baseline and use fresh output directories:
+
+```powershell
+.\tools\build.ps1 -Build build-enhanced
+python tools/validate_enhancements.py --baseline build/vbrecomp/runtime/WarioLandVirtualBoyRecomp.exe --route tests/enhancements-route.json --aspect 32:9 --out validation/enhancements-new
+python tools/validate_enhanced_settings.py --out validation/enhanced-settings-new
+python tools/validate_enhanced_window.py --framework vbrecomp --exe build-enhanced/vbrecomp/runtime/WarioLandVirtualBoyRecomp.exe --rom roms/wario_land.vb --route tests/gameplay-route.json --color-package build-enhanced/mod-packages/wario-land-color-0.1.0.vbmod --widescreen-package build-enhanced/mod-packages/wario-land-widescreen-0.1.0.vbmod --stereo --out validation/enhanced-window-new --launcher
+python tools/validate-ui.py --exe build-enhanced/vbrecomp/runtime/WarioLandVirtualBoyRecomp.exe --rom roms/wario_land.vb --enhancements --out validation/launcher-enhanced-new
+```
+
+Use `-Build build-enhanced` on `play.ps1` to launch that build. For development
+package changes, use a fresh `-Profile` directory or increment the package
+version; an installed version is immutable. Issues: `beads-vb.5.2` (color),
+`beads-vb.5.3` (widescreen), `beads-vb.1.9` (shared VIP support).

@@ -1,0 +1,22 @@
+format_version = 1
+id = "wario-land-color"
+version = "0.1.0"
+name = "Wario Land full color"
+author = "Wario Land Recomp contributors"
+description = "An optional palette for Wario, the scenery, enemies, hazards and interface."
+
+[[target]]
+game_id = "wario-land"
+rom_sha256 = "abfb74c94c07808d368139db2e875cd91608f95e4ab892ac9b9d0442214c7198"
+
+[[feature]]
+id = "color"
+name = "Full color"
+description = "Color the original artwork while preserving its shading and stereo depth. Unmapped artwork uses ivory."
+group = "Video"
+channel = "experimental"
+default_enabled = false
+
+[[plugin]]
+feature = "color"
+id = "wario-land.full-color"

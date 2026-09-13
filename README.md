@@ -4,13 +4,13 @@ A native Windows recompilation of **Virtual Boy Wario Land**, built with
 [vbrecomp](https://github.com/mstan/vbrecomp) and the same
 [recomp-ui](https://github.com/mstan/recomp-ui) launcher as Zero Racers.
 
-The initial version preserves the original red graphics, 384 x 224 view,
-gameplay and audio. Color and adaptive widescreen are future, opt-in stretch
-goals tracked under central Beads epic `beads-vb.5`.
+The default preserves the original red graphics, 384 x 224 view, gameplay and
+audio. Optional **Full color** and **Adaptive widescreen** packages are available
+in the shared launcher's Mods menu. Both are experimental and default off.
 
 <p>
-  <img src="docs/title.png" alt="Stock Wario Land title screen" width="49%">
-  <img src="docs/gameplay.png" alt="Native Wario Land jumping in the first stage" width="49%">
+  <img src="docs/color-title.png" alt="Optional color on the Wario Land title screen" width="49%">
+  <img src="docs/color-widescreen.png" alt="Wario Land in color with an expanded gameplay view" width="100%">
 </p>
 
 ## Build and play
@@ -30,9 +30,27 @@ accept alternate dependency locations. Add `-Build build-release -Production`
 for a player build without the TCP debugger and CPU trace recorder.
 
 The launcher provides ROM selection, controller and keyboard configuration,
-display and audio settings, and a Mods menu. No game enhancements are bundled
-in the stock version. Select **Browse For ROM**, choose the extracted `.vb`
+display and audio settings, and a Mods menu. Select **Browse For ROM**, choose the extracted `.vb`
 file, then press **Play**.
+
+Enable both enhancements and open the launcher:
+
+```powershell
+.\tools\play.ps1 -Rom 'C:\Games\Virtual Boy Wario Land (Japan, USA).vb' -Color on -Widescreen adaptive
+```
+
+The helper installs the built `.vbmod` packages. You can also install them from
+beside the executable using **Mods > Install Mod**. Adaptive follows the window;
+fixed `16:9`, `21:9` and `32:9` are also available. Menus retain their original
+framing. The two features can be enabled independently; selections are saved
+when you press Play. `-Color off -Widescreen off` restores stock presentation.
+Use `-Profile <directory>` for separate settings, installed mods and saves.
+
+Color currently covers the introduction, first-stage scenery and captured
+normal/small Wario animation banks. Unmapped artwork uses ivory. Widescreen
+reveals original level artwork while retaining native gameplay and entity
+activation. See [enhancement behavior and validation](docs/ENHANCEMENTS.md)
+for the tested scope and authoring workflow.
 
 Keyboard: arrows and WASD control the two D-pads; X/Z are A/B, Q/E are L/R,
 Enter is Start and Right Shift is Select. Hold Tab for turbo. Press Escape

@@ -22,6 +22,12 @@ target_compile_definitions(vb-runtime PRIVATE
     VB_GAME_SHA256="abfb74c94c07808d368139db2e875cd91608f95e4ab892ac9b9d0442214c7198"
     VB_GAME_CRC32=0x133E9372u)
 set_target_properties(vb-runtime PROPERTIES OUTPUT_NAME WarioLandVirtualBoyRecomp)
+target_sources(vb-runtime PRIVATE src/color_mod.cpp src/widescreen_mod.cpp)
+find_package(Python3 COMPONENTS Interpreter REQUIRED)
+add_custom_target(wario-land-mods ALL
+    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/build_mods.py"
+        --out "${CMAKE_CURRENT_BINARY_DIR}/mod-packages" --runtime "$<TARGET_FILE_DIR:vb-runtime>"
+    VERBATIM)
 if(WARIO_LAND_UI)
     add_custom_target(wario-land-assets
         COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:vb-runtime>/assets/img"

@@ -1,0 +1,209 @@
+[
+  {
+    "frames": 600,
+    "pad": 0,
+    "label": "precautions"
+  },
+  {
+    "frames": 10,
+    "pad": 4096
+  },
+  {
+    "frames": 180,
+    "pad": 0,
+    "label": "alignment"
+  },
+  {
+    "frames": 10,
+    "pad": 4096
+  },
+  {
+    "frames": 180,
+    "pad": 0,
+    "label": "automatic-pause-setting"
+  },
+  {
+    "frames": 10,
+    "pad": 4096
+  },
+  {
+    "frames": 180,
+    "pad": 0,
+    "label": "title-animation"
+  },
+  {
+    "frames": 10,
+    "pad": 4096
+  },
+  {
+    "frames": 180,
+    "pad": 0,
+    "label": "title-screen"
+  },
+  {
+    "frames": 10,
+    "pad": 4096
+  },
+  {
+    "frames": 180,
+    "pad": 0,
+    "label": "brightness-and-pause-options"
+  },
+  {
+    "frames": 10,
+    "pad": 4096
+  },
+  {
+    "frames": 180,
+    "pad": 0,
+    "label": "opening-scene"
+  },
+  {
+    "frames": 10,
+    "pad": 4096
+  },
+  {
+    "frames": 180,
+    "pad": 0,
+    "label": "opening-cutscene"
+  },
+  {
+    "frames": 10,
+    "pad": 4096
+  },
+  {
+    "frames": 180,
+    "pad": 0,
+    "label": "first-stage-entry"
+  },
+  {
+    "frames": 100,
+    "pad": 256,
+    "label": "walk-right"
+  },
+  {
+    "frames": 30,
+    "pad": 260,
+    "label": "jump-right"
+  },
+  {
+    "frames": 70,
+    "pad": 256,
+    "label": "land-and-walk"
+  },
+  {
+    "frames": 40,
+    "pad": 264,
+    "label": "attack-right"
+  },
+  {
+    "frames": 90,
+    "pad": 256,
+    "label": "advance"
+  },
+  {
+    "frames": 30,
+    "pad": 260,
+    "label": "second-jump"
+  },
+  {
+    "frames": 90,
+    "pad": 256,
+    "label": "walk"
+  },
+  {
+    "frames": 40,
+    "pad": 512,
+    "label": "turn-left"
+  },
+  {
+    "frames": 20,
+    "pad": 516,
+    "label": "jump-left"
+  },
+  {
+    "frames": 100,
+    "pad": 0,
+    "label": "idle"
+  },
+  {
+    "frames": 24,
+    "pad": 260,
+    "label": "continue-jump-1"
+  },
+  {
+    "frames": 36,
+    "pad": 256,
+    "label": "continue-walk-1"
+  },
+  {
+    "frames": 24,
+    "pad": 260,
+    "label": "continue-jump-2"
+  },
+  {
+    "frames": 36,
+    "pad": 256,
+    "label": "continue-walk-2"
+  },
+  {
+    "frames": 24,
+    "pad": 260,
+    "label": "continue-jump-3"
+  },
+  {
+    "frames": 36,
+    "pad": 256,
+    "label": "continue-walk-3"
+  },
+  {
+    "frames": 24,
+    "pad": 260,
+    "label": "continue-jump-4"
+  },
+  {
+    "frames": 36,
+    "pad": 256,
+    "label": "continue-walk-4"
+  },
+  {
+    "frames": 24,
+    "pad": 260,
+    "label": "continue-jump-5"
+  },
+  {
+    "frames": 36,
+    "pad": 256,
+    "label": "continue-walk-5"
+  },
+  {
+    "frames": 24,
+    "pad": 260,
+    "label": "continue-jump-6"
+  },
+  {
+    "frames": 36,
+    "pad": 256,
+    "label": "continue-walk-6"
+  },
+  {
+    "frames": 24,
+    "pad": 260,
+    "label": "continue-jump-7"
+  },
+  {
+    "frames": 36,
+    "pad": 256,
+    "label": "continue-walk-7"
+  },
+  {
+    "frames": 24,
+    "pad": 260,
+    "label": "continue-jump-8"
+  },
+  {
+    "frames": 36,
+    "pad": 256,
+    "label": "continue-walk-8"
+  }
+]

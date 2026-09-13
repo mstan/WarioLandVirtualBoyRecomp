@@ -85,4 +85,8 @@ used `-Framework ../_wt-wario-land-vbrecomp` and
 framework changes. Full reports remain in ignored `validation/`; a compact
 record is committed as [validation-summary.json](validation-summary.json).
 
+Optional color and widescreen have separate, subsequent evidence in
+[ENHANCEMENTS.md](ENHANCEMENTS.md), including a longer native route and real
+window resize checks. The stock results and hashes above remain the baseline.
+
 ![Shared Wario Land launcher](launcher.png)
