@@ -1,0 +1,47 @@
+[
+  {
+    "name": "orange and yellow menu flames",
+    "frame": 1550,
+    "kind": 3,
+    "maps": [255],
+    "tiles": [1053, 1054, 1055, 1069, 1070, 1071],
+    "allowed": ["orange", "yellow", "red"],
+    "minimum_colors": {"orange": 30, "yellow": 20}
+  },
+  {
+    "name": "warm menu stone and metal sconces",
+    "frame": 1550,
+    "kind": 0,
+    "maps": [0, 1],
+    "source_y": [0, 128],
+    "allowed": ["earth", "sand", "steel"],
+    "minimum_colors": {"earth": 100, "sand": 100, "steel": 50}
+  },
+  {
+    "name": "bat with spread wings",
+    "frame": 2328,
+    "kind": 3,
+    "maps": [255],
+    "tiles": [110, 111, 126, 127, 232, 233, 234, 235, 236, 237, 238, 239, 248, 249, 250, 251, 252, 253, 254, 255],
+    "allowed": ["purple", "pink", "yellow"],
+    "minimum_colors": {"purple": 20, "pink": 10, "yellow": 2}
+  },
+  {
+    "name": "bat folding wings",
+    "frame": 2336,
+    "kind": 3,
+    "maps": [255],
+    "tiles": [110, 111, 126, 127, 232, 233, 234, 235, 236, 237, 238, 239, 248, 249, 250, 251, 252, 253, 254, 255],
+    "allowed": ["purple", "pink", "yellow"],
+    "minimum_colors": {"purple": 20, "pink": 5}
+  },
+  {
+    "name": "bat with lowered wings",
+    "frame": 2450,
+    "kind": 3,
+    "maps": [255],
+    "tiles": [110, 111, 126, 127, 232, 233, 234, 235, 236, 237, 238, 239, 248, 249, 250, 251, 252, 253, 254, 255],
+    "allowed": ["purple", "pink", "yellow"],
+    "minimum_colors": {"purple": 10, "pink": 1}
+  }
+]

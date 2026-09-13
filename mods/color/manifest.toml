@@ -1,6 +1,6 @@
 format_version = 1
 id = "wario-land-color"
-version = "0.1.1"
+version = "0.1.2"
 name = "Wario Land full color"
 author = "Wario Land Recomp contributors"
 description = "An optional palette for Wario, the scenery, enemies, hazards and interface."

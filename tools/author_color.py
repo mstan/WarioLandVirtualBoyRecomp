@@ -58,12 +58,69 @@ def flight_ink(x,y,raw,eye):
     return 12 # Red fuselage.
 
 
+def menu_ink(x,y):
+    """Material regions in the original menu map, compiled into tile masks."""
+    if y<112:
+        if 48<=y<72 and any(abs(x-center)<8 for center in (88,152,216,296)):return 9
+        return 15 if y<48 else 7 # Carved arches and warm masonry.
+    if y<128:return 7 # Stone floor.
+    if 128<=y<144:return 10 # Navigation arrows.
+    if 148<=y<168 and 88<=x<200:return 2 # Brightness label.
+    if 196<=y<216 and 88<=x<200:return 5 # Automatic-pause label.
+    return 9 # Metal control surrounds; native black stays transparent.
+
+
+def detail_materials(directory,chars,active,is_game,votes):
+    def tile_vote(map_id,kind,tile,u,v,ink):
+        votes[map_id,kind,fingerprint(tile)][v*8+u][ink]+=1
+    menu=any(w[0]&15 in (0,1) and w[3]==112 and w[7:9]==[383,15] for w in active)
+    if menu:
+        dram=(directory/'dram.bin').read_bytes()
+        for eye in (0,1):
+            for cy in range(28):
+                for cx in range(48):
+                    cell=struct.unpack_from('<H',dram,eye*8192+2*(cy*64+cx))[0]
+                    tile=chars[(cell&2047)*16:(cell&2047)*16+16]
+                    for dy in range(8):
+                        v=dy^(7 if cell&0x1000 else 0)
+                        row=struct.unpack_from('<H',tile,v*2)[0]
+                        for dx in range(8):
+                            u=dx^(7 if cell&0x2000 else 0)
+                            if row>>(u*2)&3:tile_vote(eye,0,tile,u,v,menu_ink(cx*8+dx,cy*8+dy))
+        # All three original two-tile flame poses, including frames not sampled
+        # by a screenshot: red edge, orange body and yellow hot center.
+        for index in (1053,1054,1055,1069,1070,1071):
+            tile=chars[index*16:index*16+16]
+            for v,row in enumerate(struct.unpack('<8H',tile)):
+                for u in range(8):
+                    raw=row>>(u*2)&3
+                    if raw:tile_vote(255,3,tile,u,v,(0,12,10,2)[raw])
+        for eye in (0,1):
+            path=directory/f'eye-{eye}.src'
+            if not path.exists():continue
+            for i,s in enumerate(struct.iter_unpack('<IHHHBBBBBB',path.read_bytes()[24:])):
+                h,x,y,t,u,v,m,k,raw,world=s
+                if k!=3 or not raw or t<1024 or i//384>=40:continue
+                ink=(15 if raw==3 else 14) if i//384<24 else (2 if raw==3 else 7)
+                votes[m,3,h][v*8+u][ink]+=1
+    # The first-stage bat has four paired wing poses in two rows of its bank;
+    # its body straddles the old broad tile-range color boundaries.
+    if is_game and fingerprint(chars[110*16:111*16])==0x2558ae1c:
+        for index in (110,111,126,127,*range(232,240),*range(248,256)):
+            tile=chars[index*16:index*16+16]
+            for v,row in enumerate(struct.unpack('<8H',tile)):
+                for u in range(8):
+                    raw=row>>(u*2)&3
+                    if raw:tile_vote(255,3,tile,u,v,(2 if index<128 else 11) if raw==3 else 3)
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--captures',type=Path,nargs='+',required=True)
     p.add_argument('--out',type=Path,default=ROOT/'mods/color/materials.txt')
     args=p.parse_args()
     masks={};votes=defaultdict(lambda:defaultdict(Counter));banks={};flight_votes=defaultdict(lambda:defaultdict(Counter));enemy_votes=defaultdict(lambda:defaultdict(Counter))
+    detail_votes=defaultdict(lambda:defaultdict(Counter))
     def uniform(map_id,kind,h,ink):masks.setdefault((map_id,kind,h),[ink]*64)
     captures=0
     for corpus in args.captures:
@@ -73,6 +130,13 @@ def main():
             chars=(directory/'chr.bin').read_bytes()
             active=[w['words'] for w in state['worlds'] if w['words'][0]&0xc000]
             flight=any(w[0]&0x80 and w[0]&15 in (0,1) and w[7:9]==[191,143] for w in active)
+            dram=(directory/'dram.bin').read_bytes()
+            hat_cell=struct.unpack_from('<H',dram,2*(13*64+21))[0]&2047
+            # At frame 1470 the old plane world survives while CHR already holds
+            # menu bricks. Verify the pilot's original hat before authoring the
+            # whole map, or those bricks inherit the plane's red fuselage mask.
+            flight=flight and fingerprint(chars[hat_cell*16:hat_cell*16+16])==0x13b7d0ab
+            detail_materials(directory,chars,active,is_game,detail_votes)
             if flight:
                 # Include obscured texels and both stereo drawings, rather than
                 # only the one displayed animation frame that prompted the fix.
@@ -174,6 +238,9 @@ def main():
         for at,choices in values.items():mask[at]=choices.most_common(1)[0][0]
     for key,values in enemy_votes.items():
         mask=masks.setdefault(key,[6]*64)
+        for at,choices in values.items():mask[at]=choices.most_common(1)[0][0]
+    for key,values in detail_votes.items():
+        mask=masks.setdefault(key,[1]*64)
         for at,choices in values.items():mask[at]=choices.most_common(1)[0][0]
     args.out.parent.mkdir(parents=True,exist_ok=True)
     args.out.write_text(''.join(f'{m} {k} {h:08x} '+''.join(f'{ink:x}'for ink in mask)+'\n' for (m,k,h),mask in sorted(masks.items())),newline='\n')

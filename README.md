@@ -46,8 +46,9 @@ framing. The two features can be enabled independently; selections are saved
 when you press Play. `-Color off -Widescreen off` restores stock presentation.
 Use `-Profile <directory>` for separate settings, installed mods and saves.
 
-Color 0.1.1 includes airplane Wario, the propeller animation, first-stage rock
-walls, steel hazards and the first interior's enemy, along with captured
+Color 0.1.2 includes airplane Wario, the propeller animation, warm menu stone,
+orange torches, purple/pink bats, first-stage rock walls, steel hazards and
+the first interior's enemy, along with captured
 normal/small Wario animation banks. Unmapped artwork uses ivory. Widescreen
 reveals original level artwork while retaining native gameplay and entity
 activation. See [enhancement behavior and validation](docs/ENHANCEMENTS.md)

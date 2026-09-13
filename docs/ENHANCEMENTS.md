@@ -22,7 +22,7 @@ Native black pixels remain black, and the maximum RGB channel retains the
 exact original per-eye LED intensity, including fades and column brightness.
 Source flips and stereo separation remain in the original rasterizer.
 
-`mods/color/materials.txt` contains 12,949 material records. The current Wario
+`mods/color/materials.txt` contains 12,955 material records. The current Wario
 palette includes yellow clothing, purple overalls, skin and ivory gloves.
 Terrain, hazards, hearts, money, keys and text have separate colors. Authoring
 used 205 native captures plus 198 paired-eye pose descriptors from the original
@@ -55,6 +55,23 @@ blue tint. The updated route has zero visible unmapped pixels in either eye
 at all 50 checkpoints, including widened margins, through frame 3450.
 
 ![Updated walls and walking enemy in the first interior](color-interior.png)
+
+Color 0.1.2 refines the menu and first-stage bat. The menu uses warm masonry,
+carved stone arches, metal sconces and orange flames with yellow centers. All
+three original two-tile flame poses are authored. Bat body tiles
+110/111/126/127 and wing poses 232..239/248..255 now share purple, pink and
+gold materials, replacing the old green/orange tile-range assignments.
+
+The earlier red menu bricks were an authoring error at frame 1470: old airplane
+world geometry was still present after the menu CHR bank had loaded. The plane
+authoring pass now requires the original pilot-hat fingerprint `13b7d0ab`
+before interpreting that complete map. Bat authoring similarly verifies its
+original body fingerprint `2558ae1c`. These are offline checks; runtime material
+selection still uses captured source identities and unflipped UVs.
+
+![Warm menu stone and orange/yellow flames](color-menu.png)
+
+![Purple/pink bat animation beside the steel hazard](color-bat.png)
 
 Coverage remains the introduction and first-stage/interior material banks,
 including captured normal/small Wario variants. Later or unrecognized artwork
@@ -99,21 +116,23 @@ The initial implementation's compact record is
 [enhancements-summary.json](enhancements-summary.json). Color 0.1.1 has a newer
 [color-coverage-summary.json](color-coverage-summary.json), with its route and
 upgrade evidence. Detailed captures stay under ignored `validation/`.
+The latest [torch-bat-summary.json](torch-bat-summary.json) records color 0.1.2.
 
 | Check | Result |
 |---|---|
-| Stock/enhanced native process comparison, color 0.1.1 | 50 checkpoints through frame 3450, all nine CPU/memory/device/raw-eye/audio planes equal |
-| Native execution, color 0.1.1 | 624,476,390 instructions per process; zero interpreted instructions, fallback or stops |
+| Stock/enhanced native process comparison, color 0.1.2 | 67 checkpoints through frame 3450, all nine CPU/memory/device/raw-eye/audio planes equal |
+| Native execution, color 0.1.2 | 624,476,390 instructions per process; zero interpreted instructions, fallback or stops |
 | VIP replay | Both eyes exactly match original RGB at width 384 at every checkpoint |
 | Color composition | Every presented pixel matches its material/UV palette and original maximum-channel intensity |
-| Color coverage, 0.1.1 | Zero visible unmapped pixels in either eye at all 50 checkpoints |
-| Upgrade from 0.1.0 | Existing package files, enabled features, 21:9 option and exact 64 KiB SRAM preserved; new version persists on restart |
+| Color coverage, 0.1.2 | Zero visible unmapped pixels in either eye at all 67 checkpoints |
+| Declared art colors, 0.1.2 | Both-eye flame, stone/sconce and three bat-pose checks pass; the previous palette fails the flame check |
+| Upgrade from 0.1.0 to 0.1.1 | Existing package files, enabled features, 21:9 option and exact 64 KiB SRAM preserved; new version persists on restart |
 | Preference and restore checks | Default off, both enabled, independent selections and persisted off all pass |
 | SRAM round trip | Fresh process loads exact cartridge-created 64 KiB save |
 | Real launcher and SDL | Play, keyboard press/release, stacked stereo, pause/resume and five actual client resizes pass |
 | Shared runtime CTest | 6/6 pass, including original-cell provenance, camera shift and varying per-eye CT groups |
 
-The 50-checkpoint route includes denser title/propeller and opening animation,
+The 67-checkpoint route includes denser title/propeller, menu flames, bat wings and opening animation,
 first-stage movement and jumps, scrolling, small Wario and the next interior's
 walking enemy. The separate stock
 baseline previously passed an independent Beetle comparison; this enhancement
@@ -126,7 +145,7 @@ Framework revision: `1dac7603074cf8d69f7ce96ff84936ee9d2257f4`.
 
 Current packages:
 
-- Color 0.1.1: `b6c2d8a22eff1d69a24fb6927ac9bf5828065d1dcbec4b1273cb02a755b3f248`.
+- Color 0.1.2: `298df1fa1c03390c712889516cb88dc1c72675e6647c36cb651306c8dcab1bed`.
 - Widescreen 0.1.0: `bffb2a80ac9cd0d5c12ea81ab6eaf3ab965795e3e5ce016bee9723df29c6e0b2`.
 
 This color update changes package data and authoring/launcher scripts only.
@@ -138,9 +157,10 @@ available as the baseline and use fresh output directories:
 
 ```powershell
 .\tools\build.ps1 -Build build-enhanced
-python tools/validate_enhancements.py --baseline build/vbrecomp/runtime/WarioLandVirtualBoyRecomp.exe --route tests/color-coverage-route.json --aspect 32:9 --out validation/enhancements-new
+python tools/validate_enhancements.py --baseline build/vbrecomp/runtime/WarioLandVirtualBoyRecomp.exe --route tests/torch-bat-route.json --aspect 32:9 --out validation/enhancements-new
+python tools/check_color_art.py --renders validation/enhancements-new --out validation/enhancements-new/art-checks.json
 python tools/validate_enhanced_settings.py --out validation/enhanced-settings-new
-python tools/validate_enhanced_window.py --framework vbrecomp --exe build-enhanced/vbrecomp/runtime/WarioLandVirtualBoyRecomp.exe --rom roms/wario_land.vb --route tests/gameplay-route.json --color-package build-enhanced/mod-packages/wario-land-color-0.1.1.vbmod --widescreen-package build-enhanced/mod-packages/wario-land-widescreen-0.1.0.vbmod --stereo --out validation/enhanced-window-new --launcher
+python tools/validate_enhanced_window.py --framework vbrecomp --exe build-enhanced/vbrecomp/runtime/WarioLandVirtualBoyRecomp.exe --rom roms/wario_land.vb --route tests/gameplay-route.json --color-package build-enhanced/mod-packages/wario-land-color-0.1.2.vbmod --widescreen-package build-enhanced/mod-packages/wario-land-widescreen-0.1.0.vbmod --stereo --out validation/enhanced-window-new --launcher
 python tools/validate-ui.py --exe build-enhanced/vbrecomp/runtime/WarioLandVirtualBoyRecomp.exe --rom roms/wario_land.vb --enhancements --out validation/launcher-enhanced-new
 ```
 
@@ -148,12 +168,12 @@ Use `-Build build-enhanced` on `play.ps1` to launch that build. For development
 package changes, use a fresh `-Profile` directory or increment the package
 version; an installed version is immutable. Issues: `beads-vb.5.2` (color),
 `beads-vb.5.3` (widescreen), `beads-vb.1.9` (shared VIP support), `beads-vb.5.4`
-(color coverage update).
+(color coverage update), `beads-vb.5.5` (menu and bat art).
 
-For an existing 0.1.0 profile, use `tools/play.ps1 -Build build-enhanced -Color on`
+For an existing profile, use `tools/play.ps1 -Build build-enhanced -Color on`
 on the next launch to install/select the new package, then press Play. Other
 feature selections are preserved. In a running game, the shared Mods menu can
-install `wario-land-color-0.1.1.vbmod` from beside the executable.
+install `wario-land-color-0.1.2.vbmod` from beside the executable.
 
 To reproduce authoring, keep the original `art-sources-01` captures and dense
 `color-animations-01` gameplay captures. Capture `tests/color-coverage-route.json`
@@ -161,3 +181,10 @@ with `tools/explore_video.py` for the additional 97 captures: `capture_label`
 retains authoring frames between validation checkpoints. Pass all three capture
 directories to `tools/author_color.py --captures ...`, then run
 `tools/build_mods.py` to package the results.
+
+`tests/torch-bat-colors.json` declares the desired flame, stone and bat colors.
+`tools/check_color_art.py` checks actual rendered RGB against those palettes
+for the selected native source artwork. It checks both allowed colors and
+minimum visible counts, so ivory flames or a green/orange bat cannot pass merely
+because their texels have material entries. As a negative control, the 0.1.1
+capture fails at flame pixel (86,42) in the left eye of frame 1550.
