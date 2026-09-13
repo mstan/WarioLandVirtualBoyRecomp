@@ -7,6 +7,7 @@ import struct
 import sys
 
 from PIL import Image
+from mod_packages import package_path
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -28,8 +29,8 @@ def main():
     sys.path.insert(0,str(args.framework.resolve()/'tools'))
     from cosim import Runner, compare_snapshots
     rom=ROOT/'roms/wario_land.vb'
-    wide=args.exe.resolve().parent/'wario-land-widescreen-0.1.0.vbmod'
-    color=args.exe.resolve().parent/'wario-land-color-0.1.0.vbmod'
+    wide=package_path(args.exe,'widescreen')
+    color=package_path(args.exe,'color')
     extra=['--install-mod',str(wide),'--disable-mod' if args.aspect=='off' else '--enable-mod','wario-land-widescreen:widescreen']
     if args.aspect!='off':extra+=['--set-mod-option','wario-land-widescreen:widescreen:aspect='+args.aspect]
     if not args.no_color:extra+=['--install-mod',str(color),'--enable-mod','wario-land-color:color']

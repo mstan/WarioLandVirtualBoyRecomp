@@ -59,7 +59,8 @@ def main():
         for step in route:
             r.client.command('set_input', pad=step.get('pad', 0))
             frame = r.client.run_frames(step['frames'], timeout=60)
-            if not step.get('label'): continue
+            label = step.get('capture_label', step.get('label'))
+            if not label: continue
             directory = out / f'{frame:06d}'; directory.mkdir()
             chars = r.memory(0x78000, 32768)
             dram = r.memory(0x20000, 131072)
@@ -71,7 +72,7 @@ def main():
                 w = struct.unpack_from('<16H', dram, 0x1d800 + index * 32)
                 worlds.append({'index': index, 'words': list(w)})
                 if w[0] & 64: break
-            state = {'frame': frame, 'label': step['label'], 'worlds': worlds,
+            state = {'frame': frame, 'label': label, 'worlds': worlds,
                      'vip': r.client.command('vip_state'), 'sources': []}
             for eye in (0, 1):
                 r.client.command('screenshot', eye=eye, path=(directory / f'eye-{eye}.png').as_posix())
@@ -85,7 +86,7 @@ def main():
             (directory / 'state.json').write_text(json.dumps(state, indent=2)+'\n')
             if args.atlas: atlas(chars, directory)
             report.append(state)
-            print(frame, step['label'], flush=True)
+            print(frame, label, flush=True)
         report.append({'execution': r.client.command('execution_stats')})
     (out / 'report.json').write_text(json.dumps(report, indent=2)+'\n')
 

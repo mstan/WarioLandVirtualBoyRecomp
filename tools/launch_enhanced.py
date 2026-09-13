@@ -4,6 +4,7 @@ from pathlib import Path
 import subprocess
 import tomllib
 import zipfile
+from mod_packages import package_path
 
 
 def install_args(mods, package):
@@ -34,7 +35,7 @@ def main():
     if args.rom:command+=['--rom',str(args.rom.resolve())]
     for name,selection in (('color',args.color),('widescreen',args.widescreen)):
         if selection is None:continue
-        command+=install_args(profile/'mods',exe.parent/f'wario-land-{name}-0.1.0.vbmod')
+        command+=install_args(profile/'mods',package_path(exe,name))
         command+=['--disable-mod' if selection=='off' else '--enable-mod',f'wario-land-{name}:{name}']
         if name=='widescreen' and selection!='off':
             command+=['--set-mod-option','wario-land-widescreen:widescreen:aspect='+selection]

@@ -40,12 +40,30 @@ def player_ink(x,y,w,h,raw):
     return 3
 
 
+def flight_ink(x,y,raw,eye):
+    """Authored regions in the original paired title maps, before presentation.
+
+    Both maps contain the complete airplane at source (88,72), 192x144.
+    The right-eye drawing places the pilot about three texels farther right.
+    These regions become CHR/UV masks; the runtime never sees coordinates.
+    """
+    x-=3*eye
+    if 143<=x<163 and 111<=y<143:return 1 # Raised glove.
+    if 155<=x<192 and 94<=y<119:return 2 # Cap and brim.
+    if 157<=x<193 and 115<=y<139:return 1 if raw==3 and y>=126 else 4
+    if 154<=x<187 and 137<=y<158:return 2 if x<163 else 3 # Shirt/overalls.
+    if y>=170:return 9 # Undercarriage floats.
+    if y>=151 and (x<175 or x>=205):return 2 # Wings.
+    if 187<=x<224 and 114<=y<161:return 9 if x>=209 else 12 # Engine/cowling.
+    return 12 # Red fuselage.
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--captures',type=Path,nargs='+',required=True)
     p.add_argument('--out',type=Path,default=ROOT/'mods/color/materials.txt')
     args=p.parse_args()
-    masks={};votes=defaultdict(lambda:defaultdict(Counter));banks={}
+    masks={};votes=defaultdict(lambda:defaultdict(Counter));banks={};flight_votes=defaultdict(lambda:defaultdict(Counter));enemy_votes=defaultdict(lambda:defaultdict(Counter))
     def uniform(map_id,kind,h,ink):masks.setdefault((map_id,kind,h),[ink]*64)
     captures=0
     for corpus in args.captures:
@@ -53,6 +71,20 @@ def main():
             if not (directory/'state.json').is_file():continue
             state=json.loads((directory/'state.json').read_text());is_game=gameplay(state)
             chars=(directory/'chr.bin').read_bytes()
+            active=[w['words'] for w in state['worlds'] if w['words'][0]&0xc000]
+            flight=any(w[0]&0x80 and w[0]&15 in (0,1) and w[7:9]==[191,143] for w in active)
+            if flight:
+                # Include obscured texels and both stereo drawings, rather than
+                # only the one displayed animation frame that prompted the fix.
+                dram=(directory/'dram.bin').read_bytes()
+                for eye in (0,1):
+                    for y in range(72,216):
+                        for x in range(88,280):
+                            cell=struct.unpack_from('<H',dram,eye*8192+2*(y//8*64+x//8))[0]
+                            tile=chars[(cell&2047)*16:(cell&2047)*16+16]
+                            u=(x&7)^(7 if cell&0x2000 else 0);v=(y&7)^(7 if cell&0x1000 else 0)
+                            raw=struct.unpack_from('<H',tile,v*2)[0]>>(u*2)&3
+                            if raw:flight_votes[eye,0,fingerprint(tile)][v*8+u][flight_ink(x,y,raw,eye)]+=1
             if is_game:
                 wram=(directory/'wram.bin').read_bytes()
                 form='small' if wram[0x1003] else 'normal'
@@ -60,9 +92,11 @@ def main():
                 banks.setdefault(form,{})[hashlib.sha256(bank).digest()]=bank
                 # Loaded environment bank. Paired maps have independent CHR flips,
                 # while stable content identities follow the same material.
+                interior=any(w[0]&15 in (7,8) for w in active)
+                terrain=((0,15),(1,7),(2,7),(3,15),(4,15),(5,7),(6,14),(7,6),(8,6)) if interior else ((0,7),(1,7),(2,15),(3,15),(4,7))
                 for tile in range(1024,2048):
                     h=fingerprint(chars[tile*16:tile*16+16])
-                    for map_id,ink in ((0,7),(1,7),(2,13),(3,13),(4,7)):
+                    for map_id,ink in terrain:
                         uniform(map_id,0,h,ink)
                     uniform(10,0,h,9) # Rotating spiked hazards, including affine replay.
                 for tile in range(64,1024):
@@ -72,6 +106,12 @@ def main():
                 path=directory/f'eye-{eye}.src'
                 if not path.is_file():continue
                 sources=list(struct.iter_unpack('<IHHHBBBBBB',path.read_bytes()[24:]))
+                # The first interior's walking enemy occupies CHR 640..703.
+                # Captured poses author its face, feet and teal body separately.
+                enemy=[(i%384,i//384) for i,s in enumerate(sources) if is_game and s[7]==3 and 640<=s[3]<704 and s[8]]
+                if enemy:
+                    ex=min(x for x,y in enemy);ey=min(y for x,y in enemy)
+                    ew=max(x for x,y in enemy)-ex+1;eh=max(y for x,y in enemy)-ey+1
                 player=[(i%384,i//384)for i,s in enumerate(sources)if is_game and s[7]==3 and s[3]<64 and s[8]]
                 if player:
                     x0=min(x for x,y in player);y0=min(y for x,y in player)
@@ -83,6 +123,11 @@ def main():
                     key=(map_id,category,tile_hash)
                     ink=1
                     if is_game:
+                        if kind==3 and 640<=tile<704 and enemy:
+                            dx=i%384-ex;dy=i//384-ey
+                            ink=10 if dy>eh*.83 else 2 if dx<ew*.48 and eh*.35<dy<eh*.65 else 1 if raw==3 and eh*.20<dy<eh*.4 else 6
+                            enemy_votes[key][v*8+u][ink]+=1
+                            continue
                         if kind==3 and tile<64 and player:
                             ink=player_ink(i%384-x0,i//384-y0,w,h,raw)
                             votes[key][v*8+u][ink]+=1
@@ -93,10 +138,10 @@ def main():
                             elif 112<=x<144 or 256<=x<304:ink=2
                             uniform(map_id,category,tile_hash,ink)
                         continue
-                    label=state['label']
+                    label=state['label'].split('-sample-')[0]
                     if label in ('title-screen','title-animation'):
                         ink={0:1,2:2,3:3,4:8,5:7,6:6,7:8,8:5,9:7}.get(map_id,2)
-                        if kind==3:ink=4 if tile<640 else 2
+                        if kind==3:ink=9 if world==19 else 1 # Animated propeller / copyright.
                     elif label=='opening-scene':
                         ink={0:8,1:7,2:8,3:5}.get(map_id,4)
                     elif label=='opening-cutscene':
@@ -123,6 +168,12 @@ def main():
         for at,choices in values.items():mask[at]=choices.most_common(1)[0][0]
     for key,values in votes.items():
         mask=masks.setdefault(key,[1]*64)
+        for at,choices in values.items():mask[at]=choices.most_common(1)[0][0]
+    for key,values in flight_votes.items():
+        mask=masks.setdefault(key,[1]*64)
+        for at,choices in values.items():mask[at]=choices.most_common(1)[0][0]
+    for key,values in enemy_votes.items():
+        mask=masks.setdefault(key,[6]*64)
         for at,choices in values.items():mask[at]=choices.most_common(1)[0][0]
     args.out.parent.mkdir(parents=True,exist_ok=True)
     args.out.write_text(''.join(f'{m} {k} {h:08x} '+''.join(f'{ink:x}'for ink in mask)+'\n' for (m,k,h),mask in sorted(masks.items())),newline='\n')

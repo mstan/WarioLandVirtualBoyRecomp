@@ -22,11 +22,11 @@ Native black pixels remain black, and the maximum RGB channel retains the
 exact original per-eye LED intensity, including fades and column brightness.
 Source flips and stereo separation remain in the original rasterizer.
 
-`mods/color/materials.txt` contains 8,631 material records. The current Wario
+`mods/color/materials.txt` contains 12,949 material records. The current Wario
 palette includes yellow clothing, purple overalls, skin and ivory gloves.
 Terrain, hazards, hearts, money, keys and text have separate colors. Authoring
-used 108 native captures plus 198 paired-eye pose descriptors from the original
-normal/small animation banks, yielding 524 player tile fingerprints. The
+used 205 native captures plus 198 paired-eye pose descriptors from the original
+normal/small animation banks, yielding 525 player tile fingerprints. The
 palette is an original interpretation; it is not a recovered official palette.
 
 `tools/player_catalog.py` decodes the original paired OAM templates and tile
@@ -42,11 +42,23 @@ uses those captures and the pose catalog to emit the committed masks. Its
 terrain and pose geometry rules are offline authoring aids, not runtime
 screen bands. `tools/build_mods.py` produces deterministic packages.
 
-Coverage is the introduction and first-stage material banks, including the
-captured normal/small Wario variants. Later or unrecognized artwork remains
-readable ivory. At frame 3210, 1,593 left-eye and 1,626 right-eye visible pixels
-use that fallback in the next interior. The whole campaign and every power-up
-have not been visually reviewed.
+Color 0.1.1 adds authored pilot, fuselage, wings and undercarriage regions from
+both original airplane maps, plus the propeller animation. The first version
+explicitly assigned the left airplane ivory and used a different blanket color
+for the right eye. Original map coordinates now author the same material roles
+into each eye's CHR/UV masks. The runtime still uses only source identities.
+
+Additional captures include the first interior's previously absent CHR enemy
+bank and scenery maps 5..8. Walls now use warm rock colors, the walking enemy
+has a teal body, gold face and orange feet, and steel hazards have a stronger
+blue tint. The updated route has zero visible unmapped pixels in either eye
+at all 50 checkpoints, including widened margins, through frame 3450.
+
+![Updated walls and walking enemy in the first interior](color-interior.png)
+
+Coverage remains the introduction and first-stage/interior material banks,
+including captured normal/small Wario variants. Later or unrecognized artwork
+uses ivory. The whole campaign and every power-up have not been reviewed.
 
 ## Widescreen
 
@@ -83,23 +95,27 @@ native width.
 
 ## Validation
 
-The compact machine-readable record is
-[enhancements-summary.json](enhancements-summary.json). Detailed captures stay
-under ignored `validation/`.
+The initial implementation's compact record is
+[enhancements-summary.json](enhancements-summary.json). Color 0.1.1 has a newer
+[color-coverage-summary.json](color-coverage-summary.json), with its route and
+upgrade evidence. Detailed captures stay under ignored `validation/`.
 
 | Check | Result |
 |---|---|
-| Stock/enhanced native process comparison | 35 checkpoints through frame 3210, all nine CPU/memory/device/raw-eye/audio planes equal |
-| Native execution | 582,358,354 instructions per process; zero interpreted instructions, fallback or stops |
+| Stock/enhanced native process comparison, color 0.1.1 | 50 checkpoints through frame 3450, all nine CPU/memory/device/raw-eye/audio planes equal |
+| Native execution, color 0.1.1 | 624,476,390 instructions per process; zero interpreted instructions, fallback or stops |
 | VIP replay | Both eyes exactly match original RGB at width 384 at every checkpoint |
 | Color composition | Every presented pixel matches its material/UV palette and original maximum-channel intensity |
+| Color coverage, 0.1.1 | Zero visible unmapped pixels in either eye at all 50 checkpoints |
+| Upgrade from 0.1.0 | Existing package files, enabled features, 21:9 option and exact 64 KiB SRAM preserved; new version persists on restart |
 | Preference and restore checks | Default off, both enabled, independent selections and persisted off all pass |
 | SRAM round trip | Fresh process loads exact cartridge-created 64 KiB save |
 | Real launcher and SDL | Play, keyboard press/release, stacked stereo, pause/resume and five actual client resizes pass |
 | Shared runtime CTest | 6/6 pass, including original-cell provenance, camera shift and varying per-eye CT groups |
 
-The 35-checkpoint route includes intro/title, first-stage movement and jumps,
-scrolling, small Wario and a fade into the next interior. The separate stock
+The 50-checkpoint route includes denser title/propeller and opening animation,
+first-stage movement and jumps, scrolling, small Wario and the next interior's
+walking enemy. The separate stock
 baseline previously passed an independent Beetle comparison; this enhancement
 run compares against that baseline executable, not a new direct Beetle run.
 Full-campaign playthrough and production packaging remain outside this proof.
@@ -108,23 +124,40 @@ Tested developer executable (Release optimization, TCP/trace enabled):
 `7ff6b01ae2bebedca02eff6b0dcf81dd69808b6726c687815b93a15f912e2854`.
 Framework revision: `1dac7603074cf8d69f7ce96ff84936ee9d2257f4`.
 
-Packages, version 0.1.0:
+Current packages:
 
-- Color: `228bac5f362bebb14956b1c125e7473c92decc1ddbb1356a7fd9f57f07b9f32d`.
-- Widescreen: `bffb2a80ac9cd0d5c12ea81ab6eaf3ab965795e3e5ce016bee9723df29c6e0b2`.
+- Color 0.1.1: `b6c2d8a22eff1d69a24fb6927ac9bf5828065d1dcbec4b1273cb02a755b3f248`.
+- Widescreen 0.1.0: `bffb2a80ac9cd0d5c12ea81ab6eaf3ab965795e3e5ce016bee9723df29c6e0b2`.
+
+This color update changes package data and authoring/launcher scripts only.
+The executable and shared framework are the same as the initial enhancement
+validation; the prior real-window, save and runtime CTest results still apply.
 
 To reproduce with native Windows Python, keep the validated stock executable
 available as the baseline and use fresh output directories:
 
 ```powershell
 .\tools\build.ps1 -Build build-enhanced
-python tools/validate_enhancements.py --baseline build/vbrecomp/runtime/WarioLandVirtualBoyRecomp.exe --route tests/enhancements-route.json --aspect 32:9 --out validation/enhancements-new
+python tools/validate_enhancements.py --baseline build/vbrecomp/runtime/WarioLandVirtualBoyRecomp.exe --route tests/color-coverage-route.json --aspect 32:9 --out validation/enhancements-new
 python tools/validate_enhanced_settings.py --out validation/enhanced-settings-new
-python tools/validate_enhanced_window.py --framework vbrecomp --exe build-enhanced/vbrecomp/runtime/WarioLandVirtualBoyRecomp.exe --rom roms/wario_land.vb --route tests/gameplay-route.json --color-package build-enhanced/mod-packages/wario-land-color-0.1.0.vbmod --widescreen-package build-enhanced/mod-packages/wario-land-widescreen-0.1.0.vbmod --stereo --out validation/enhanced-window-new --launcher
+python tools/validate_enhanced_window.py --framework vbrecomp --exe build-enhanced/vbrecomp/runtime/WarioLandVirtualBoyRecomp.exe --rom roms/wario_land.vb --route tests/gameplay-route.json --color-package build-enhanced/mod-packages/wario-land-color-0.1.1.vbmod --widescreen-package build-enhanced/mod-packages/wario-land-widescreen-0.1.0.vbmod --stereo --out validation/enhanced-window-new --launcher
 python tools/validate-ui.py --exe build-enhanced/vbrecomp/runtime/WarioLandVirtualBoyRecomp.exe --rom roms/wario_land.vb --enhancements --out validation/launcher-enhanced-new
 ```
 
 Use `-Build build-enhanced` on `play.ps1` to launch that build. For development
 package changes, use a fresh `-Profile` directory or increment the package
 version; an installed version is immutable. Issues: `beads-vb.5.2` (color),
-`beads-vb.5.3` (widescreen), `beads-vb.1.9` (shared VIP support).
+`beads-vb.5.3` (widescreen), `beads-vb.1.9` (shared VIP support), `beads-vb.5.4`
+(color coverage update).
+
+For an existing 0.1.0 profile, use `tools/play.ps1 -Build build-enhanced -Color on`
+on the next launch to install/select the new package, then press Play. Other
+feature selections are preserved. In a running game, the shared Mods menu can
+install `wario-land-color-0.1.1.vbmod` from beside the executable.
+
+To reproduce authoring, keep the original `art-sources-01` captures and dense
+`color-animations-01` gameplay captures. Capture `tests/color-coverage-route.json`
+with `tools/explore_video.py` for the additional 97 captures: `capture_label`
+retains authoring frames between validation checkpoints. Pass all three capture
+directories to `tools/author_color.py --captures ...`, then run
+`tools/build_mods.py` to package the results.

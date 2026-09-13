@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 import tomllib
 from PIL import Image
+from mod_packages import package_path
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -22,7 +23,7 @@ def main():
     rom=ROOT/'roms/wario_land.vb';profile=out/'profile'
     install=[]
     for name in ('color','widescreen'):
-        install+=['--install-mod',str(args.exe.resolve().parent/f'wario-land-{name}-0.1.0.vbmod')]
+        install+=['--install-mod',str(package_path(args.exe,name))]
     phases=[('default-off',install,384,False),
             ('both-32',['--enable-mod','wario-land-color:color','--enable-mod','wario-land-widescreen:widescreen',
                         '--set-mod-option','wario-land-widescreen:widescreen:aspect=32:9'],796,True),

@@ -6,6 +6,8 @@ from pathlib import Path
 import subprocess
 
 
+from mod_packages import package_path
+
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--exe',type=Path,required=True)
 p.add_argument('--rom',type=Path)
@@ -30,7 +32,7 @@ rom_args=['--rom',str(args.rom.resolve())] if args.rom else []
 extra=[]
 if args.enhancements:
     for name in ('color','widescreen'):
-        extra+=['--install-mod',str(args.exe.resolve().parent/f'wario-land-{name}-0.1.0.vbmod'),
+        extra+=['--install-mod',str(package_path(args.exe,name)),
                 '--enable-mod',f'wario-land-{name}:{name}']
 result=subprocess.run([str(args.exe.resolve()),*rom_args,*extra,'--launcher','--no-save',
     '--config',str(out/'settings.cfg'),'--mods-dir',str(out/'mods')],cwd=out,env=environment,

@@ -6,7 +6,7 @@
 6 60d9ba teal
 7 d8a06a earth
 8 8fd36a leaf
-9 bccde5 silver
+9 7caee5 steel
 10 ffa14a orange
 11 ff9bca pink
 12 ff666b red

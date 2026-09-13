@@ -1,0 +1,495 @@
+[
+  {
+    "frames": 600,
+    "pad": 0,
+    "label": "precautions"
+  },
+  {
+    "frames": 10,
+    "pad": 4096
+  },
+  {
+    "frames": 180,
+    "pad": 0,
+    "label": "alignment"
+  },
+  {
+    "frames": 10,
+    "pad": 4096
+  },
+  {
+    "frames": 180,
+    "pad": 0,
+    "label": "automatic-pause-setting"
+  },
+  {
+    "frames": 10,
+    "pad": 4096,
+    "capture_label": "transition"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "title-animation-sample-1"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "title-animation-sample-2"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "title-animation-sample-3"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "title-animation-sample-4"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "title-animation-sample-5"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "title-animation-sample-6"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "title-animation-sample-7"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "title-animation-sample-8"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "label": "title-animation"
+  },
+  {
+    "frames": 10,
+    "pad": 4096,
+    "capture_label": "transition"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "label": "title-screen-sample-1"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "label": "title-screen-sample-2"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "title-screen-sample-3"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "title-screen-sample-4"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "label": "title-screen-sample-5"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "title-screen-sample-6"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "title-screen-sample-7"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "title-screen-sample-8"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "label": "title-screen"
+  },
+  {
+    "frames": 10,
+    "pad": 4096,
+    "capture_label": "transition"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "brightness-and-pause-options-sample-1"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "brightness-and-pause-options-sample-2"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "brightness-and-pause-options-sample-3"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "brightness-and-pause-options-sample-4"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "brightness-and-pause-options-sample-5"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "label": "brightness-and-pause-options-sample-6"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "brightness-and-pause-options-sample-7"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "brightness-and-pause-options-sample-8"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "label": "brightness-and-pause-options"
+  },
+  {
+    "frames": 10,
+    "pad": 4096,
+    "label": "transition"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "opening-scene-sample-1"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "opening-scene-sample-2"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "opening-scene-sample-3"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "label": "opening-scene-sample-4"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "opening-scene-sample-5"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "opening-scene-sample-6"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "label": "opening-scene-sample-7"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "opening-scene-sample-8"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "label": "opening-scene"
+  },
+  {
+    "frames": 10,
+    "pad": 4096,
+    "capture_label": "transition"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "opening-cutscene-sample-1"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "label": "opening-cutscene-sample-2"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "opening-cutscene-sample-3"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "opening-cutscene-sample-4"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "label": "opening-cutscene-sample-5"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "opening-cutscene-sample-6"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "opening-cutscene-sample-7"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "label": "opening-cutscene-sample-8"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "label": "opening-cutscene"
+  },
+  {
+    "frames": 10,
+    "pad": 4096,
+    "capture_label": "transition"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "first-stage-entry-sample-1"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "first-stage-entry-sample-2"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "first-stage-entry-sample-3"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "first-stage-entry-sample-4"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "first-stage-entry-sample-5"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "first-stage-entry-sample-6"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "first-stage-entry-sample-7"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "capture_label": "first-stage-entry-sample-8"
+  },
+  {
+    "frames": 20,
+    "pad": 0,
+    "label": "first-stage-entry"
+  },
+  {
+    "frames": 100,
+    "pad": 256,
+    "label": "walk-right"
+  },
+  {
+    "frames": 30,
+    "pad": 260,
+    "label": "jump-right"
+  },
+  {
+    "frames": 70,
+    "pad": 256,
+    "label": "land-and-walk"
+  },
+  {
+    "frames": 40,
+    "pad": 264,
+    "label": "attack-right"
+  },
+  {
+    "frames": 90,
+    "pad": 256,
+    "label": "advance"
+  },
+  {
+    "frames": 30,
+    "pad": 260,
+    "label": "second-jump"
+  },
+  {
+    "frames": 90,
+    "pad": 256,
+    "label": "walk"
+  },
+  {
+    "frames": 40,
+    "pad": 512,
+    "label": "turn-left"
+  },
+  {
+    "frames": 20,
+    "pad": 516,
+    "label": "jump-left"
+  },
+  {
+    "frames": 100,
+    "pad": 0,
+    "label": "idle"
+  },
+  {
+    "frames": 24,
+    "pad": 260,
+    "label": "continue-jump-1"
+  },
+  {
+    "frames": 36,
+    "pad": 256,
+    "label": "continue-walk-1"
+  },
+  {
+    "frames": 24,
+    "pad": 260,
+    "label": "continue-jump-2"
+  },
+  {
+    "frames": 36,
+    "pad": 256,
+    "label": "continue-walk-2"
+  },
+  {
+    "frames": 24,
+    "pad": 260,
+    "label": "continue-jump-3"
+  },
+  {
+    "frames": 36,
+    "pad": 256,
+    "label": "continue-walk-3"
+  },
+  {
+    "frames": 24,
+    "pad": 260,
+    "label": "continue-jump-4"
+  },
+  {
+    "frames": 36,
+    "pad": 256,
+    "label": "continue-walk-4"
+  },
+  {
+    "frames": 24,
+    "pad": 260,
+    "label": "continue-jump-5"
+  },
+  {
+    "frames": 36,
+    "pad": 256,
+    "label": "continue-walk-5"
+  },
+  {
+    "frames": 24,
+    "pad": 260,
+    "label": "continue-jump-6"
+  },
+  {
+    "frames": 36,
+    "pad": 256,
+    "label": "continue-walk-6"
+  },
+  {
+    "frames": 24,
+    "pad": 260,
+    "label": "continue-jump-7"
+  },
+  {
+    "frames": 36,
+    "pad": 256,
+    "label": "continue-walk-7"
+  },
+  {
+    "frames": 24,
+    "pad": 260,
+    "label": "continue-jump-8"
+  },
+  {
+    "frames": 36,
+    "pad": 256,
+    "label": "continue-walk-8"
+  },
+  {
+    "frames": 30,
+    "pad": 256,
+    "capture_label": "interior-walk-1"
+  },
+  {
+    "frames": 30,
+    "pad": 256,
+    "label": "interior-walk-2"
+  },
+  {
+    "frames": 30,
+    "pad": 256,
+    "label": "interior-walk-3"
+  },
+  {
+    "frames": 30,
+    "pad": 256,
+    "label": "interior-walk-4"
+  },
+  {
+    "frames": 30,
+    "pad": 256,
+    "capture_label": "interior-walk-5"
+  },
+  {
+    "frames": 30,
+    "pad": 256,
+    "label": "interior-walk-6"
+  },
+  {
+    "frames": 30,
+    "pad": 256,
+    "capture_label": "interior-walk-7"
+  },
+  {
+    "frames": 30,
+    "pad": 256,
+    "label": "interior-walk-8"
+  }
+]
