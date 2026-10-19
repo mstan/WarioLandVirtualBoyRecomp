@@ -1,0 +1,694 @@
+{
+  "rom_sha256": "abfb74c94c07808d368139db2e875cd91608f95e4ab892ac9b9d0442214c7198",
+  "reset_between_cases": false,
+  "initial": [
+    {
+      "action": "advance",
+      "frames": 600,
+      "pad": 0
+    },
+    {
+      "action": "advance",
+      "frames": 10,
+      "pad": 4096
+    },
+    {
+      "action": "advance",
+      "frames": 180,
+      "pad": 0
+    },
+    {
+      "action": "advance",
+      "frames": 10,
+      "pad": 4096
+    },
+    {
+      "action": "advance",
+      "frames": 180,
+      "pad": 0
+    },
+    {
+      "action": "advance",
+      "frames": 10,
+      "pad": 4096
+    },
+    {
+      "action": "advance",
+      "frames": 180,
+      "pad": 0
+    },
+    {
+      "action": "advance",
+      "frames": 10,
+      "pad": 4096
+    },
+    {
+      "action": "advance",
+      "frames": 180,
+      "pad": 0
+    },
+    {
+      "action": "advance",
+      "frames": 10,
+      "pad": 4096
+    },
+    {
+      "action": "advance",
+      "frames": 180,
+      "pad": 0
+    },
+    {
+      "action": "advance",
+      "frames": 10,
+      "pad": 4096
+    },
+    {
+      "action": "advance",
+      "frames": 180,
+      "pad": 0
+    },
+    {
+      "action": "advance",
+      "frames": 10,
+      "pad": 4096
+    },
+    {
+      "action": "advance",
+      "frames": 180,
+      "pad": 0
+    },
+    {
+      "action": "advance",
+      "frames": 10,
+      "pad": 4096
+    },
+    {
+      "action": "advance",
+      "frames": 180,
+      "pad": 0
+    }
+  ],
+  "cases": [
+    {
+      "id": "scene073",
+      "kind": "original-stage-and-room-controllers",
+      "steps": [
+        {
+          "action": "anchor",
+          "pc": "0xfffbf49c"
+        },
+        {
+          "action": "write",
+          "addr": "0x0500b96c",
+          "value": 33,
+          "size": 4
+        },
+        {
+          "action": "write",
+          "addr": "0x0500b978",
+          "value": 0,
+          "size": 1
+        },
+        {
+          "action": "write",
+          "addr": "0x0500b97a",
+          "value": 0,
+          "size": 2
+        },
+        {
+          "action": "set_gpr",
+          "index": 21,
+          "val": 0
+        },
+        {
+          "action": "set_gpr",
+          "index": 22,
+          "val": 0
+        },
+        {
+          "action": "pc_set",
+          "pc": "0xfffbf04c"
+        },
+        {
+          "action": "breakpoint",
+          "pc": -1
+        },
+        {
+          "action": "anchor",
+          "pc": "0xfffbf49c"
+        },
+        {
+          "action": "breakpoint",
+          "pc": -1
+        },
+        {
+          "action": "advance",
+          "frames": 4,
+          "pad": 0
+        },
+        {
+          "action": "capture",
+          "label": "stage-setup",
+          "visible": true,
+          "expect": [
+            {
+              "addr": "0x0500b96c",
+              "values": [
+                73,
+                74
+              ],
+              "size": 4
+            }
+          ]
+        },
+        {
+          "action": "anchor",
+          "pc": "0xfffbf49c"
+        },
+        {
+          "action": "write",
+          "addr": "0x0500b978",
+          "value": 0,
+          "size": 1
+        },
+        {
+          "action": "write",
+          "addr": "0x0500b97a",
+          "value": 0,
+          "size": 2
+        },
+        {
+          "action": "write",
+          "addr": "0x0500b96c",
+          "value": 73,
+          "size": 4
+        },
+        {
+          "action": "write",
+          "addr": "0x050087a4",
+          "value": 99,
+          "size": 2
+        },
+        {
+          "action": "set_gpr",
+          "index": 21,
+          "val": 0
+        },
+        {
+          "action": "set_gpr",
+          "index": 22,
+          "val": 0
+        },
+        {
+          "action": "pc_set",
+          "pc": "0xfffbf04c"
+        },
+        {
+          "action": "breakpoint",
+          "pc": -1
+        },
+        {
+          "action": "write",
+          "addr": "0x05001063",
+          "value": 1,
+          "size": 1
+        },
+        {
+          "action": "advance",
+          "frames": 60,
+          "pad": 0
+        },
+        {
+          "action": "capture",
+          "label": "loaded",
+          "visible": true,
+          "expect": [
+            {
+              "addr": "0x0500b96c",
+              "values": [
+                73,
+                74
+              ]
+            }
+          ]
+        },
+        {
+          "action": "write",
+          "addr": "0x05001063",
+          "value": 1,
+          "size": 1
+        },
+        {
+          "action": "advance",
+          "frames": 60,
+          "pad": 260
+        },
+        {
+          "action": "capture",
+          "label": "action",
+          "visible": true,
+          "expect": [
+            {
+              "addr": "0x0500b96c",
+              "values": [
+                73,
+                74
+              ]
+            }
+          ]
+        },
+        {
+          "action": "write",
+          "addr": "0x05001063",
+          "value": 1,
+          "size": 1
+        },
+        {
+          "action": "advance",
+          "frames": 60,
+          "pad": 0
+        },
+        {
+          "action": "capture",
+          "label": "settled",
+          "visible": true,
+          "expect": [
+            {
+              "addr": "0x0500b96c",
+              "values": [
+                73,
+                74
+              ]
+            }
+          ]
+        }
+      ],
+      "stage_controller": {
+        "controller": 33,
+        "scene": 73,
+        "mapping_pc": "0xfffbf230"
+      }
+    },
+    {
+      "id": "scene111",
+      "kind": "original-stage-and-room-controllers",
+      "steps": [
+        {
+          "action": "anchor",
+          "pc": "0xfffbf49c"
+        },
+        {
+          "action": "write",
+          "addr": "0x0500b96c",
+          "value": 41,
+          "size": 4
+        },
+        {
+          "action": "write",
+          "addr": "0x0500b978",
+          "value": 0,
+          "size": 1
+        },
+        {
+          "action": "write",
+          "addr": "0x0500b97a",
+          "value": 0,
+          "size": 2
+        },
+        {
+          "action": "set_gpr",
+          "index": 21,
+          "val": 0
+        },
+        {
+          "action": "set_gpr",
+          "index": 22,
+          "val": 0
+        },
+        {
+          "action": "pc_set",
+          "pc": "0xfffbf04c"
+        },
+        {
+          "action": "breakpoint",
+          "pc": -1
+        },
+        {
+          "action": "anchor",
+          "pc": "0xfffbf49c"
+        },
+        {
+          "action": "breakpoint",
+          "pc": -1
+        },
+        {
+          "action": "advance",
+          "frames": 4,
+          "pad": 0
+        },
+        {
+          "action": "capture",
+          "label": "stage-setup",
+          "visible": true,
+          "expect": [
+            {
+              "addr": "0x0500b96c",
+              "values": [
+                111,
+                112
+              ],
+              "size": 4
+            }
+          ]
+        },
+        {
+          "action": "anchor",
+          "pc": "0xfffbf49c"
+        },
+        {
+          "action": "write",
+          "addr": "0x0500b978",
+          "value": 0,
+          "size": 1
+        },
+        {
+          "action": "write",
+          "addr": "0x0500b97a",
+          "value": 0,
+          "size": 2
+        },
+        {
+          "action": "write",
+          "addr": "0x0500b96c",
+          "value": 111,
+          "size": 4
+        },
+        {
+          "action": "write",
+          "addr": "0x050087a4",
+          "value": 99,
+          "size": 2
+        },
+        {
+          "action": "set_gpr",
+          "index": 21,
+          "val": 0
+        },
+        {
+          "action": "set_gpr",
+          "index": 22,
+          "val": 0
+        },
+        {
+          "action": "pc_set",
+          "pc": "0xfffbf04c"
+        },
+        {
+          "action": "breakpoint",
+          "pc": -1
+        },
+        {
+          "action": "write",
+          "addr": "0x05001063",
+          "value": 1,
+          "size": 1
+        },
+        {
+          "action": "advance",
+          "frames": 60,
+          "pad": 0
+        },
+        {
+          "action": "capture",
+          "label": "loaded",
+          "visible": true,
+          "expect": [
+            {
+              "addr": "0x0500b96c",
+              "values": [
+                111,
+                112
+              ]
+            }
+          ]
+        },
+        {
+          "action": "write",
+          "addr": "0x05001063",
+          "value": 1,
+          "size": 1
+        },
+        {
+          "action": "advance",
+          "frames": 60,
+          "pad": 260
+        },
+        {
+          "action": "capture",
+          "label": "action",
+          "visible": true,
+          "expect": [
+            {
+              "addr": "0x0500b96c",
+              "values": [
+                111,
+                112
+              ]
+            }
+          ]
+        },
+        {
+          "action": "write",
+          "addr": "0x05001063",
+          "value": 1,
+          "size": 1
+        },
+        {
+          "action": "advance",
+          "frames": 60,
+          "pad": 0
+        },
+        {
+          "action": "capture",
+          "label": "settled",
+          "visible": true,
+          "expect": [
+            {
+              "addr": "0x0500b96c",
+              "values": [
+                111,
+                112
+              ]
+            }
+          ]
+        }
+      ],
+      "stage_controller": {
+        "controller": 41,
+        "scene": 111,
+        "mapping_pc": "0xfffbf254"
+      }
+    },
+    {
+      "id": "scene263",
+      "kind": "original-stage-and-room-controllers",
+      "steps": [
+        {
+          "action": "anchor",
+          "pc": "0xfffbf49c"
+        },
+        {
+          "action": "write",
+          "addr": "0x0500b96c",
+          "value": 338,
+          "size": 4
+        },
+        {
+          "action": "write",
+          "addr": "0x0500b978",
+          "value": 0,
+          "size": 1
+        },
+        {
+          "action": "write",
+          "addr": "0x0500b97a",
+          "value": 0,
+          "size": 2
+        },
+        {
+          "action": "set_gpr",
+          "index": 21,
+          "val": 0
+        },
+        {
+          "action": "set_gpr",
+          "index": 22,
+          "val": 0
+        },
+        {
+          "action": "pc_set",
+          "pc": "0xfffbf04c"
+        },
+        {
+          "action": "breakpoint",
+          "pc": -1
+        },
+        {
+          "action": "anchor",
+          "pc": "0xfffbf49c"
+        },
+        {
+          "action": "breakpoint",
+          "pc": -1
+        },
+        {
+          "action": "advance",
+          "frames": 4,
+          "pad": 0
+        },
+        {
+          "action": "capture",
+          "label": "stage-setup",
+          "visible": true,
+          "expect": [
+            {
+              "addr": "0x0500b96c",
+              "values": [
+                247,
+                248
+              ],
+              "size": 4
+            }
+          ]
+        },
+        {
+          "action": "anchor",
+          "pc": "0xfffbf49c"
+        },
+        {
+          "action": "write",
+          "addr": "0x0500b978",
+          "value": 0,
+          "size": 1
+        },
+        {
+          "action": "write",
+          "addr": "0x0500b97a",
+          "value": 0,
+          "size": 2
+        },
+        {
+          "action": "write",
+          "addr": "0x0500b96c",
+          "value": 263,
+          "size": 4
+        },
+        {
+          "action": "write",
+          "addr": "0x050087a4",
+          "value": 99,
+          "size": 2
+        },
+        {
+          "action": "set_gpr",
+          "index": 21,
+          "val": 0
+        },
+        {
+          "action": "set_gpr",
+          "index": 22,
+          "val": 0
+        },
+        {
+          "action": "pc_set",
+          "pc": "0xfffbf04c"
+        },
+        {
+          "action": "breakpoint",
+          "pc": -1
+        },
+        {
+          "action": "write",
+          "addr": "0x05001063",
+          "value": 1,
+          "size": 1
+        },
+        {
+          "action": "advance",
+          "frames": 60,
+          "pad": 0
+        },
+        {
+          "action": "capture",
+          "label": "loaded",
+          "visible": true,
+          "expect": [
+            {
+              "addr": "0x0500b96c",
+              "values": [
+                263,
+                264
+              ]
+            }
+          ]
+        },
+        {
+          "action": "write",
+          "addr": "0x05001063",
+          "value": 1,
+          "size": 1
+        },
+        {
+          "action": "advance",
+          "frames": 60,
+          "pad": 260
+        },
+        {
+          "action": "capture",
+          "label": "action",
+          "visible": true,
+          "expect": [
+            {
+              "addr": "0x0500b96c",
+              "values": [
+                263,
+                264
+              ]
+            }
+          ]
+        },
+        {
+          "action": "write",
+          "addr": "0x05001063",
+          "value": 1,
+          "size": 1
+        },
+        {
+          "action": "advance",
+          "frames": 60,
+          "pad": 0
+        },
+        {
+          "action": "capture",
+          "label": "settled",
+          "visible": true,
+          "expect": [
+            {
+              "addr": "0x0500b96c",
+              "values": [
+                263,
+                264
+              ]
+            }
+          ]
+        }
+      ],
+      "stage_controller": {
+        "controller": 338,
+        "scene": 247,
+        "mapping_pc": "0xfffbf320"
+      }
+    }
+  ],
+  "description": "Representative three-case aspect route; exact selected steps and initial state from the qualified neutral stage-asset aspect validation."
+}
