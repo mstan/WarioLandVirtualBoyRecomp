@@ -1,8 +1,11 @@
 {
   "selectors": 133,
-  "visible_room_selectors": 131,
-  "transition_selectors": 2,
-  "checkpoints": 399,
+  "stage_contexts": 15,
+  "boss_controller_probes": 4,
+  "checkpoints": 430,
+  "room_checkpoints": 399,
+  "stage_preparation_checkpoints": 19,
+  "boss_probe_checkpoints": 12,
   "planes": [
     "cpu",
     "wram",
@@ -18,41 +21,899 @@
   "all_equal": true,
   "fallback": 0,
   "branch_rules": 22,
-  "branch_hits": 98264,
-  "changed_branch_decisions": 9714,
+  "branch_hits": 58232,
+  "changed_branch_decisions": 4349,
   "additional_aspects": [
     {
       "aspect": "16:9",
       "passed": true,
-      "checkpoints": 9,
+      "checkpoints": 12,
       "fallback": 0,
-      "changed_branch_decisions": 170
+      "changed_branch_decisions": 166
     },
     {
       "aspect": "21:9",
       "passed": true,
-      "checkpoints": 9,
+      "checkpoints": 12,
       "fallback": 0,
-      "changed_branch_decisions": 1108
+      "changed_branch_decisions": 166
     },
     {
       "aspect": "adaptive",
       "passed": true,
-      "checkpoints": 9,
+      "checkpoints": 12,
       "fallback": 0,
-      "changed_branch_decisions": 1193
+      "changed_branch_decisions": 169
     }
   ],
   "runtime_sha256": "e5f3f686577756599be2c5c4bee4418b3260aef151a52ee7ab1ce91c56baa774",
   "rom_sha256": "abfb74c94c07808d368139db2e875cd91608f95e4ab892ac9b9d0442214c7198",
   "mods": {
-    "wario-land-widescreen-0.1.1.vbmod": "156af9fbd24f60c005bb4f433398465fbe7dd987b137e18e5912639cd36a01c4",
-    "wario-land-color-0.1.2.vbmod": "298df1fa1c03390c712889516cb88dc1c72675e6647c36cb651306c8dcab1bed"
+    "wario-land-color-0.1.2.vbmod": "298df1fa1c03390c712889516cb88dc1c72675e6647c36cb651306c8dcab1bed",
+    "wario-land-widescreen-0.1.1.vbmod": "156af9fbd24f60c005bb4f433398465fbe7dd987b137e18e5912639cd36a01c4"
   },
-  "baseline_fallback_instructions": 12195,
+  "tested_suite_sha256": "787d4d224426400515775d8c35012f817d92ab773e5d4ca0c4cd9aa34528159f",
   "new_native_seed": "FFF8255E",
+  "baseline_fallback_instructions": 12195,
+  "baseline_profile": "Historical initial assisted profile; its graphics were not qualified.",
+  "loader_reset_prologue_stores": [
+    "0500B978 byte=0",
+    "0500B97A halfword=0"
+  ],
+  "survey": "suite-wario-mainstage-final",
   "independent_oracle": false,
-  "stock_regression": "three rooms, ten planes, new native versus pre-culling native",
-  "visual_proof": "96 additional actual OBJ texels beyond the old right edge in original room 111",
-  "limits": "Assisted loader and movement sampling; not a completed unassisted campaign or complete color-art certification."
+  "selector_requests_retained_at_loaded_capture": 127,
+  "selector_observations": [
+    {
+      "group": "stage031",
+      "selector": 69,
+      "loaded_state": 70,
+      "settled_state": 70
+    },
+    {
+      "group": "stage031",
+      "selector": 71,
+      "loaded_state": 72,
+      "settled_state": 72
+    },
+    {
+      "group": "stage033",
+      "selector": 73,
+      "loaded_state": 74,
+      "settled_state": 74
+    },
+    {
+      "group": "stage033",
+      "selector": 75,
+      "loaded_state": 76,
+      "settled_state": 76
+    },
+    {
+      "group": "stage033",
+      "selector": 77,
+      "loaded_state": 78,
+      "settled_state": 78
+    },
+    {
+      "group": "stage033",
+      "selector": 79,
+      "loaded_state": 80,
+      "settled_state": 80
+    },
+    {
+      "group": "stage033",
+      "selector": 81,
+      "loaded_state": 82,
+      "settled_state": 82
+    },
+    {
+      "group": "stage033",
+      "selector": 83,
+      "loaded_state": 84,
+      "settled_state": 84
+    },
+    {
+      "group": "stage033",
+      "selector": 85,
+      "loaded_state": 86,
+      "settled_state": 86
+    },
+    {
+      "group": "stage035",
+      "selector": 87,
+      "loaded_state": 88,
+      "settled_state": 88
+    },
+    {
+      "group": "stage035",
+      "selector": 89,
+      "loaded_state": 90,
+      "settled_state": 90
+    },
+    {
+      "group": "stage035",
+      "selector": 91,
+      "loaded_state": 92,
+      "settled_state": 92
+    },
+    {
+      "group": "stage035",
+      "selector": 93,
+      "loaded_state": 94,
+      "settled_state": 35
+    },
+    {
+      "group": "stage035",
+      "selector": 95,
+      "loaded_state": 96,
+      "settled_state": 96
+    },
+    {
+      "group": "stage035",
+      "selector": 97,
+      "loaded_state": 98,
+      "settled_state": 98
+    },
+    {
+      "group": "stage037",
+      "selector": 99,
+      "loaded_state": 100,
+      "settled_state": 100
+    },
+    {
+      "group": "stage037",
+      "selector": 101,
+      "loaded_state": 102,
+      "settled_state": 87
+    },
+    {
+      "group": "stage037",
+      "selector": 103,
+      "loaded_state": 104,
+      "settled_state": 104
+    },
+    {
+      "group": "stage037",
+      "selector": 105,
+      "loaded_state": 106,
+      "settled_state": 106
+    },
+    {
+      "group": "stage037",
+      "selector": 107,
+      "loaded_state": 108,
+      "settled_state": 108
+    },
+    {
+      "group": "stage037",
+      "selector": 109,
+      "loaded_state": 110,
+      "settled_state": 110
+    },
+    {
+      "group": "stage041",
+      "selector": 111,
+      "loaded_state": 112,
+      "settled_state": 112
+    },
+    {
+      "group": "stage041",
+      "selector": 113,
+      "loaded_state": 114,
+      "settled_state": 114
+    },
+    {
+      "group": "stage041",
+      "selector": 115,
+      "loaded_state": 116,
+      "settled_state": 116
+    },
+    {
+      "group": "stage041",
+      "selector": 117,
+      "loaded_state": 118,
+      "settled_state": 118
+    },
+    {
+      "group": "stage041",
+      "selector": 119,
+      "loaded_state": 120,
+      "settled_state": 120
+    },
+    {
+      "group": "stage041",
+      "selector": 121,
+      "loaded_state": 122,
+      "settled_state": 122
+    },
+    {
+      "group": "stage041",
+      "selector": 123,
+      "loaded_state": 124,
+      "settled_state": 124
+    },
+    {
+      "group": "stage041",
+      "selector": 125,
+      "loaded_state": 126,
+      "settled_state": 126
+    },
+    {
+      "group": "stage041",
+      "selector": 127,
+      "loaded_state": 128,
+      "settled_state": 128
+    },
+    {
+      "group": "stage041",
+      "selector": 129,
+      "loaded_state": 130,
+      "settled_state": 130
+    },
+    {
+      "group": "stage041",
+      "selector": 131,
+      "loaded_state": 132,
+      "settled_state": 132
+    },
+    {
+      "group": "stage041",
+      "selector": 133,
+      "loaded_state": 134,
+      "settled_state": 134
+    },
+    {
+      "group": "stage041",
+      "selector": 135,
+      "loaded_state": 136,
+      "settled_state": 136
+    },
+    {
+      "group": "stage043",
+      "selector": 137,
+      "loaded_state": 138,
+      "settled_state": 138
+    },
+    {
+      "group": "stage043",
+      "selector": 139,
+      "loaded_state": 140,
+      "settled_state": 140
+    },
+    {
+      "group": "stage043",
+      "selector": 141,
+      "loaded_state": 142,
+      "settled_state": 142
+    },
+    {
+      "group": "stage043",
+      "selector": 143,
+      "loaded_state": 144,
+      "settled_state": 144
+    },
+    {
+      "group": "stage043",
+      "selector": 145,
+      "loaded_state": 146,
+      "settled_state": 146
+    },
+    {
+      "group": "stage043",
+      "selector": 147,
+      "loaded_state": 148,
+      "settled_state": 148
+    },
+    {
+      "group": "stage043",
+      "selector": 149,
+      "loaded_state": 150,
+      "settled_state": 150
+    },
+    {
+      "group": "stage043",
+      "selector": 151,
+      "loaded_state": 152,
+      "settled_state": 152
+    },
+    {
+      "group": "stage043",
+      "selector": 153,
+      "loaded_state": 154,
+      "settled_state": 154
+    },
+    {
+      "group": "stage043",
+      "selector": 155,
+      "loaded_state": 156,
+      "settled_state": 156
+    },
+    {
+      "group": "stage043",
+      "selector": 157,
+      "loaded_state": 158,
+      "settled_state": 158
+    },
+    {
+      "group": "stage043",
+      "selector": 159,
+      "loaded_state": 160,
+      "settled_state": 160
+    },
+    {
+      "group": "stage043",
+      "selector": 161,
+      "loaded_state": 162,
+      "settled_state": 162
+    },
+    {
+      "group": "stage043",
+      "selector": 163,
+      "loaded_state": 164,
+      "settled_state": 164
+    },
+    {
+      "group": "stage045",
+      "selector": 165,
+      "loaded_state": 166,
+      "settled_state": 166
+    },
+    {
+      "group": "stage045",
+      "selector": 167,
+      "loaded_state": 168,
+      "settled_state": 168
+    },
+    {
+      "group": "stage045",
+      "selector": 169,
+      "loaded_state": 170,
+      "settled_state": 170
+    },
+    {
+      "group": "stage045",
+      "selector": 171,
+      "loaded_state": 172,
+      "settled_state": 172
+    },
+    {
+      "group": "stage045",
+      "selector": 173,
+      "loaded_state": 174,
+      "settled_state": 174
+    },
+    {
+      "group": "stage045",
+      "selector": 175,
+      "loaded_state": 176,
+      "settled_state": 176
+    },
+    {
+      "group": "stage045",
+      "selector": 177,
+      "loaded_state": 178,
+      "settled_state": 178
+    },
+    {
+      "group": "stage047",
+      "selector": 179,
+      "loaded_state": 180,
+      "settled_state": 180
+    },
+    {
+      "group": "stage047",
+      "selector": 181,
+      "loaded_state": 182,
+      "settled_state": 182
+    },
+    {
+      "group": "stage047",
+      "selector": 183,
+      "loaded_state": 184,
+      "settled_state": 184
+    },
+    {
+      "group": "stage047",
+      "selector": 185,
+      "loaded_state": 186,
+      "settled_state": 186
+    },
+    {
+      "group": "stage047",
+      "selector": 187,
+      "loaded_state": 188,
+      "settled_state": 188
+    },
+    {
+      "group": "stage047",
+      "selector": 189,
+      "loaded_state": 190,
+      "settled_state": 190
+    },
+    {
+      "group": "stage047",
+      "selector": 191,
+      "loaded_state": 179,
+      "settled_state": 180
+    },
+    {
+      "group": "stage051",
+      "selector": 193,
+      "loaded_state": 194,
+      "settled_state": 194
+    },
+    {
+      "group": "stage051",
+      "selector": 195,
+      "loaded_state": 196,
+      "settled_state": 196
+    },
+    {
+      "group": "stage051",
+      "selector": 197,
+      "loaded_state": 198,
+      "settled_state": 198
+    },
+    {
+      "group": "stage051",
+      "selector": 199,
+      "loaded_state": 200,
+      "settled_state": 200
+    },
+    {
+      "group": "stage051",
+      "selector": 201,
+      "loaded_state": 202,
+      "settled_state": 51
+    },
+    {
+      "group": "stage051",
+      "selector": 203,
+      "loaded_state": 204,
+      "settled_state": 204
+    },
+    {
+      "group": "stage051",
+      "selector": 205,
+      "loaded_state": 206,
+      "settled_state": 206
+    },
+    {
+      "group": "stage051",
+      "selector": 207,
+      "loaded_state": 208,
+      "settled_state": 208
+    },
+    {
+      "group": "stage051",
+      "selector": 209,
+      "loaded_state": 210,
+      "settled_state": 210
+    },
+    {
+      "group": "stage051",
+      "selector": 211,
+      "loaded_state": 212,
+      "settled_state": 212
+    },
+    {
+      "group": "stage051",
+      "selector": 213,
+      "loaded_state": 214,
+      "settled_state": 214
+    },
+    {
+      "group": "stage051",
+      "selector": 215,
+      "loaded_state": 216,
+      "settled_state": 216
+    },
+    {
+      "group": "stage051",
+      "selector": 217,
+      "loaded_state": 218,
+      "settled_state": 218
+    },
+    {
+      "group": "stage051",
+      "selector": 219,
+      "loaded_state": 220,
+      "settled_state": 220
+    },
+    {
+      "group": "stage053",
+      "selector": 221,
+      "loaded_state": 222,
+      "settled_state": 222
+    },
+    {
+      "group": "stage053",
+      "selector": 223,
+      "loaded_state": 224,
+      "settled_state": 224
+    },
+    {
+      "group": "stage053",
+      "selector": 225,
+      "loaded_state": 226,
+      "settled_state": 226
+    },
+    {
+      "group": "stage053",
+      "selector": 227,
+      "loaded_state": 228,
+      "settled_state": 228
+    },
+    {
+      "group": "stage053",
+      "selector": 229,
+      "loaded_state": 230,
+      "settled_state": 230
+    },
+    {
+      "group": "stage053",
+      "selector": 231,
+      "loaded_state": 232,
+      "settled_state": 232
+    },
+    {
+      "group": "stage053",
+      "selector": 233,
+      "loaded_state": 234,
+      "settled_state": 234
+    },
+    {
+      "group": "stage053",
+      "selector": 235,
+      "loaded_state": 236,
+      "settled_state": 236
+    },
+    {
+      "group": "stage053",
+      "selector": 237,
+      "loaded_state": 238,
+      "settled_state": 238
+    },
+    {
+      "group": "stage053",
+      "selector": 239,
+      "loaded_state": 240,
+      "settled_state": 240
+    },
+    {
+      "group": "stage053",
+      "selector": 241,
+      "loaded_state": 242,
+      "settled_state": 242
+    },
+    {
+      "group": "stage053",
+      "selector": 243,
+      "loaded_state": 244,
+      "settled_state": 244
+    },
+    {
+      "group": "stage053",
+      "selector": 245,
+      "loaded_state": 246,
+      "settled_state": 246
+    },
+    {
+      "group": "stage053",
+      "selector": 247,
+      "loaded_state": 248,
+      "settled_state": 248
+    },
+    {
+      "group": "stage053",
+      "selector": 249,
+      "loaded_state": 250,
+      "settled_state": 250
+    },
+    {
+      "group": "stage053",
+      "selector": 251,
+      "loaded_state": 252,
+      "settled_state": 252
+    },
+    {
+      "group": "stage053",
+      "selector": 253,
+      "loaded_state": 254,
+      "settled_state": 254
+    },
+    {
+      "group": "stage053",
+      "selector": 255,
+      "loaded_state": 256,
+      "settled_state": 256
+    },
+    {
+      "group": "stage053",
+      "selector": 257,
+      "loaded_state": 258,
+      "settled_state": 258
+    },
+    {
+      "group": "stage053",
+      "selector": 259,
+      "loaded_state": 260,
+      "settled_state": 260
+    },
+    {
+      "group": "stage053",
+      "selector": 261,
+      "loaded_state": 262,
+      "settled_state": 262
+    },
+    {
+      "group": "stage053",
+      "selector": 263,
+      "loaded_state": 264,
+      "settled_state": 264
+    },
+    {
+      "group": "stage053",
+      "selector": 265,
+      "loaded_state": 266,
+      "settled_state": 266
+    },
+    {
+      "group": "stage053",
+      "selector": 267,
+      "loaded_state": 268,
+      "settled_state": 268
+    },
+    {
+      "group": "stage053",
+      "selector": 269,
+      "loaded_state": 270,
+      "settled_state": 270
+    },
+    {
+      "group": "stage053",
+      "selector": 271,
+      "loaded_state": 222,
+      "settled_state": 222
+    },
+    {
+      "group": "stage053",
+      "selector": 273,
+      "loaded_state": 274,
+      "settled_state": 274
+    },
+    {
+      "group": "stage053",
+      "selector": 275,
+      "loaded_state": 276,
+      "settled_state": 276
+    },
+    {
+      "group": "stage055",
+      "selector": 277,
+      "loaded_state": 278,
+      "settled_state": 278
+    },
+    {
+      "group": "stage055",
+      "selector": 279,
+      "loaded_state": 280,
+      "settled_state": 280
+    },
+    {
+      "group": "stage055",
+      "selector": 281,
+      "loaded_state": 282,
+      "settled_state": 282
+    },
+    {
+      "group": "stage055",
+      "selector": 283,
+      "loaded_state": 284,
+      "settled_state": 284
+    },
+    {
+      "group": "stage055",
+      "selector": 285,
+      "loaded_state": 277,
+      "settled_state": 278
+    },
+    {
+      "group": "stage055",
+      "selector": 287,
+      "loaded_state": 288,
+      "settled_state": 288
+    },
+    {
+      "group": "stage055",
+      "selector": 289,
+      "loaded_state": 290,
+      "settled_state": 290
+    },
+    {
+      "group": "stage055",
+      "selector": 291,
+      "loaded_state": 292,
+      "settled_state": 292
+    },
+    {
+      "group": "stage055",
+      "selector": 293,
+      "loaded_state": 294,
+      "settled_state": 294
+    },
+    {
+      "group": "stage055",
+      "selector": 295,
+      "loaded_state": 296,
+      "settled_state": 296
+    },
+    {
+      "group": "stage055",
+      "selector": 297,
+      "loaded_state": 298,
+      "settled_state": 298
+    },
+    {
+      "group": "stage055",
+      "selector": 299,
+      "loaded_state": 300,
+      "settled_state": 300
+    },
+    {
+      "group": "stage055",
+      "selector": 301,
+      "loaded_state": 302,
+      "settled_state": 302
+    },
+    {
+      "group": "stage055",
+      "selector": 303,
+      "loaded_state": 304,
+      "settled_state": 304
+    },
+    {
+      "group": "stage057",
+      "selector": 305,
+      "loaded_state": 306,
+      "settled_state": 306
+    },
+    {
+      "group": "stage061",
+      "selector": 307,
+      "loaded_state": 308,
+      "settled_state": 308
+    },
+    {
+      "group": "stage061",
+      "selector": 309,
+      "loaded_state": 310,
+      "settled_state": 310
+    },
+    {
+      "group": "stage061",
+      "selector": 311,
+      "loaded_state": 312,
+      "settled_state": 312
+    },
+    {
+      "group": "stage061",
+      "selector": 313,
+      "loaded_state": 314,
+      "settled_state": 314
+    },
+    {
+      "group": "stage061",
+      "selector": 315,
+      "loaded_state": 316,
+      "settled_state": 316
+    },
+    {
+      "group": "stage061",
+      "selector": 317,
+      "loaded_state": 318,
+      "settled_state": 318
+    },
+    {
+      "group": "stage061",
+      "selector": 319,
+      "loaded_state": 320,
+      "settled_state": 320
+    },
+    {
+      "group": "stage061",
+      "selector": 321,
+      "loaded_state": 307,
+      "settled_state": 308
+    },
+    {
+      "group": "stage061",
+      "selector": 323,
+      "loaded_state": 324,
+      "settled_state": 324
+    },
+    {
+      "group": "stage063",
+      "selector": 325,
+      "loaded_state": 326,
+      "settled_state": 326
+    },
+    {
+      "group": "stage063",
+      "selector": 327,
+      "loaded_state": 328,
+      "settled_state": 328
+    },
+    {
+      "group": "stage063",
+      "selector": 329,
+      "loaded_state": 68,
+      "settled_state": 68
+    },
+    {
+      "group": "stage063",
+      "selector": 331,
+      "loaded_state": 98,
+      "settled_state": 98
+    },
+    {
+      "group": "stage329",
+      "selector": 67,
+      "loaded_state": 68,
+      "settled_state": 68
+    }
+  ],
+  "boss_probe_observations": [
+    {
+      "group": "boss039",
+      "observed_states": [
+        40,
+        40,
+        40
+      ]
+    },
+    {
+      "group": "boss049",
+      "observed_states": [
+        50,
+        50,
+        50
+      ]
+    },
+    {
+      "group": "boss059",
+      "observed_states": [
+        60,
+        60,
+        60
+      ]
+    },
+    {
+      "group": "boss065",
+      "observed_states": [
+        66,
+        66,
+        66
+      ]
+    }
+  ],
+  "boss_probe_visual_review": "Arena backgrounds reached, but no active bosses appeared in these short assisted windows and HUD digits were missing. Excluded from boss-fight and visual qualification.",
+  "visual_qualification": "Control-flow comparisons do not certify every room image. Natural exits, reloads and fades are recorded; matching scene IDs alone do not verify tile banks. Castle selector 263 has a separate qualified before/after proof.",
+  "stock_regression": "Three stage-prepared rooms, twelve checkpoints, ten planes; new native versus pre-culling native.",
+  "visual_proof": {
+    "selector": 263,
+    "actual_scene": 264,
+    "additional_gameplay_object_texels": 278,
+    "before": 0,
+    "after": 278,
+    "camera": 128,
+    "native_origin": 270,
+    "view_width": 796,
+    "level_extent": 512,
+    "hud_excluded": true,
+    "fallback_before_and_after": 0
+  },
+  "limits": "Assisted stage/selector and movement sampling; no complete campaign, boss victories, ending or color-art certification.",
+  "published_suite_sha256": "c7e1323543e96f8af10ec78f1c1e3a8a78411ba1c22d7c17c20df31bcc60d445",
+  "published_suite_semantically_identical": true
 }
