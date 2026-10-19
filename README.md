@@ -8,10 +8,10 @@ The default preserves the original red graphics, 384 x 224 view, gameplay and
 audio. Optional **Full color** and **Adaptive widescreen** packages are available
 in the shared launcher's Mods menu. Both are experimental and default off.
 
-The current milestone is **complete for now**. Color remains an early art pass
-with incomplete campaign coverage. Widescreen is further along in the tested
-scenes, but also remains experimental; native entity activation and untested
-scenes still limit its coverage.
+Version **0.1.1** adds assisted room coverage and fixes original-width entity
+culling when widescreen is enabled. Color remains an early art pass with
+incomplete campaign coverage. Both enhancements remain experimental; see the
+[October coverage record](docs/COVERAGE-20261018.md) for the tested scope.
 
 <p>
   <img src="docs/color-title.png" alt="Optional color on the Wario Land title screen" width="49%">
@@ -63,8 +63,9 @@ Color 0.1.2 includes airplane Wario, the propeller animation, warm menu stone,
 orange torches, purple/pink bats, first-stage rock walls, steel hazards and
 the first interior's enemy, along with captured
 normal/small Wario animation banks. Unmapped artwork uses ivory. Widescreen
-reveals original level artwork while retaining native gameplay and entity
-activation. See [enhancement behavior and validation](docs/ENHANCEMENTS.md)
+reveals original level artwork and extends verified camera-relative entity
+visibility/lifetime checks to the selected view. The fix applies automatically
+when widescreen is enabled; turning the feature off restores original bounds. See [enhancement behavior and validation](docs/ENHANCEMENTS.md)
 for the tested scope and authoring workflow.
 
 Keyboard: arrows and WASD control the two D-pads; X/Z are A/B, Q/E are L/R,
@@ -99,7 +100,7 @@ Prepare the independent Beetle reference once, then build with `-Oracle`:
 
 ```powershell
 .\vbrecomp\tools\prepare-oracle.ps1 -Destination "$PWD\beetle-vb"
-.\tools\build.ps1 -Rom 'C:\Games\wario_land.vb' -Python 'C:\Path\To\python.exe'
+.\tools\build.ps1 -Rom 'C:\Games\wario_land.vb' -Oracle beetle-vb -Python 'C:\Path\To\python.exe'
 .\tools\validate.ps1 -Rom 'C:\Games\wario_land.vb' -Out validation/boot-01 -Python 'C:\Path\To\python.exe'
 ```
 

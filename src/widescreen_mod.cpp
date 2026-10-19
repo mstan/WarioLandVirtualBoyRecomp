@@ -3,6 +3,7 @@
 #include "memory.h"
 #include "cpu_state.h"
 #include "stub_abort.h"
+#include "v810_interpreter.h"
 #include <array>
 #include <algorithm>
 #include <cstdint>
@@ -22,6 +23,63 @@ struct Snapshot {
 };
 static_assert(sizeof(Snapshot) <= VB_VIEWPORT_MAX_EXTRA);
 std::array<uint32_t, 16> descriptors{};
+bool expanded_entities = false;
+const uint8_t* bytes(uint32_t address, unsigned count);
+
+struct Bound { uint32_t pc;uint16_t word;unsigned reg,comparison;int value,direction; };
+// Original camera-relative entity visibility and lifetime checks. Exact
+// opcode guards prevent unrelated 384/400/416 constants from being edited.
+static const Bound entity_bounds[]={
+    {0xfff82956,0x8c06,11,VB_BRANCH_LT,384,1},
+    {0xfff82962,0x9e06,11,VB_BRANCH_GT,0,-1},
+    {0xfff527f8,0x9e06,7,VB_BRANCH_GT,-32,-1},
+    {0xfff52804,0x8c06,7,VB_BRANCH_LT,416,1},
+    {0xfff52956,0x9e06,7,VB_BRANCH_GT,-32,-1},
+    {0xfff52962,0x8c06,7,VB_BRANCH_LT,416,1},
+    {0xfff5a16a,0x9c06,22,VB_BRANCH_GE,-16,-1},
+    {0xfff5a176,0x8e06,22,VB_BRANCH_LE,400,1},
+    {0xfff5a314,0x9e06,21,VB_BRANCH_GT,-32,-1},
+    {0xfff5a320,0x8c06,21,VB_BRANCH_LT,416,1},
+    {0xfff5a360,0x9e06,21,VB_BRANCH_GT,-32,-1},
+    {0xfff5a36c,0x8c06,21,VB_BRANCH_LT,416,1},
+    {0xfff5a874,0x9e06,11,VB_BRANCH_GT,-32,-1},
+    {0xfff5a880,0x8c06,11,VB_BRANCH_LT,416,1},
+    {0xfff5a8f2,0x9e06,11,VB_BRANCH_GT,-32,-1},
+    {0xfff5a8fe,0x8c06,11,VB_BRANCH_LT,416,1},
+    {0xfff725d8,0x9c06,10,VB_BRANCH_GE,-32,-1},
+    {0xfff725f6,0x9e06,10,VB_BRANCH_GT,416,1},
+    {0xfffb2e4a,0x8e06,6,VB_BRANCH_LE,400,1},
+    {0xfffb2e52,0x8c06,6,VB_BRANCH_LT,-16,-1},
+    {0xfffb2fce,0x8e06,6,VB_BRANCH_LE,400,1},
+    {0xfffb2fd6,0x8c06,6,VB_BRANCH_LT,-16,-1},
+};
+bool entity_guards_checked=false;
+
+void reset_entities() { expanded_entities=false;entity_guards_checked=false;vb_branch_rules_reset(); }
+void entity_frame() {
+    // Activation precedes cartridge installation. Validate the actual words
+    // once the ROM exists and before any widened gameplay rule is enabled.
+    if(expanded_entities && !entity_guards_checked && vb_rom_size()) {
+        for(const auto& b:entity_bounds) {
+            const auto* source=bytes(b.pc,2);
+            if(!source || (unsigned(source[0])|(unsigned(source[1])<<8))!=b.word)
+                vb_stub_abort_simple("Wario entity-bound instruction guard failed",b.pc);
+        }
+        entity_guards_checked=true;
+    }
+    const auto* ram=vb_wram_data();
+    const unsigned scene=unsigned(ram[0xb96c]) | (unsigned(ram[0xb96d])<<8);
+    vb_branch_rules_enable(expanded_entities && entity_guards_checked && scene>=67 && scene<=328);
+}
+void extend_entities(unsigned width) {
+    const int extra=int(width)-384;
+    vb_branch_rules_reset();
+    for(const auto& b:entity_bounds) {
+        if(!vb_branch_rule_add(b.pc,b.word,b.reg,b.comparison,b.value+b.direction*extra))
+            vb_stub_abort_simple("Wario entity-bound instruction guard failed",b.pc);
+    }
+    expanded_entities=true;entity_frame();
+}
 
 const uint8_t* bytes(uint32_t address, unsigned count) {
     const unsigned physical = address & VB_PHYS_MASK;
@@ -126,6 +184,7 @@ int classify(const VbViewportScene* scene, void*) {
 void arrange(const VbViewportScene* scene, int, int width, VbViewportLayout* layout, void*) {
     const auto* snapshot = reinterpret_cast<const Snapshot*>(scene->extra);
     const int margin = (width - 384) / 2;
+    layout->unwrapped_object_coordinates=1;
     // Keep the expanded camera inside the original level. Native game camera
     // and entity behavior remain untouched; only the presentation origin moves.
     for (int i = 31; i >= 0; --i) {
@@ -158,10 +217,17 @@ void activate() {
     char aspect[32];
     if (!vb_mod_option("aspect", aspect, sizeof(aspect))) vb_stub_abort_simple("Wario aspect option unavailable", 0);
     const unsigned n = !std::strcmp(aspect, "32:9") ? 32 : !std::strcmp(aspect, "21:9") ? 21 : 16;
+    if(!vb_mod_register_frame_callback(entity_frame))
+        vb_stub_abort_simple("Wario entity frame policy registration failed",0);
+    // Fixed simulation bounds: adaptive covers its supported maximum rather
+    // than making guest activation depend on a local host-window resize.
+    extend_entities(!std::strcmp(aspect,"adaptive") ? VB_VIEWPORT_MAX_WIDTH : ((224*n/9)&~1u));
     if (!vb_viewport_register("wario-land.adaptive-view", n, 9, !std::strcmp(aspect, "adaptive"), classify, arrange, nullptr))
         vb_stub_abort_simple("Wario viewport registration failed", 0);
 }
 VB_MOD_CONSTRUCTOR(register_widescreen) {
+    if(!vb_mod_register_reset_callback(reset_entities))
+        vb_stub_abort_simple("Wario entity-bound policy registration failed",0);
     vb_viewport_track();
     if (!vb_viewport_track_extra(sizeof(Snapshot), capture) || !vb_memory_register_write_observer(observe))
         vb_stub_abort_simple("Wario presentation capture registration failed", 0);

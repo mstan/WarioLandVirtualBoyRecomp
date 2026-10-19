@@ -1,0 +1,58 @@
+{
+  "selectors": 133,
+  "visible_room_selectors": 131,
+  "transition_selectors": 2,
+  "checkpoints": 399,
+  "planes": [
+    "cpu",
+    "wram",
+    "sram",
+    "vram",
+    "vip",
+    "devices",
+    "video",
+    "video_right",
+    "audio",
+    "presented"
+  ],
+  "all_equal": true,
+  "fallback": 0,
+  "branch_rules": 22,
+  "branch_hits": 98264,
+  "changed_branch_decisions": 9714,
+  "additional_aspects": [
+    {
+      "aspect": "16:9",
+      "passed": true,
+      "checkpoints": 9,
+      "fallback": 0,
+      "changed_branch_decisions": 170
+    },
+    {
+      "aspect": "21:9",
+      "passed": true,
+      "checkpoints": 9,
+      "fallback": 0,
+      "changed_branch_decisions": 1108
+    },
+    {
+      "aspect": "adaptive",
+      "passed": true,
+      "checkpoints": 9,
+      "fallback": 0,
+      "changed_branch_decisions": 1193
+    }
+  ],
+  "runtime_sha256": "e5f3f686577756599be2c5c4bee4418b3260aef151a52ee7ab1ce91c56baa774",
+  "rom_sha256": "abfb74c94c07808d368139db2e875cd91608f95e4ab892ac9b9d0442214c7198",
+  "mods": {
+    "wario-land-widescreen-0.1.1.vbmod": "156af9fbd24f60c005bb4f433398465fbe7dd987b137e18e5912639cd36a01c4",
+    "wario-land-color-0.1.2.vbmod": "298df1fa1c03390c712889516cb88dc1c72675e6647c36cb651306c8dcab1bed"
+  },
+  "baseline_fallback_instructions": 12195,
+  "new_native_seed": "FFF8255E",
+  "independent_oracle": false,
+  "stock_regression": "three rooms, ten planes, new native versus pre-culling native",
+  "visual_proof": "96 additional actual OBJ texels beyond the old right edge in original room 111",
+  "limits": "Assisted loader and movement sampling; not a completed unassisted campaign or complete color-art certification."
+}
