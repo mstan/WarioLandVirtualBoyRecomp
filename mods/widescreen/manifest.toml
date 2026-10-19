@@ -1,6 +1,6 @@
 format_version = 1
 id = "wario-land-widescreen"
-version = "0.1.0"
+version = "0.1.1"
 name = "Wario Land adaptive widescreen"
 author = "Wario Land Recomp contributors"
 description = "Expand gameplay with original level artwork and an adjustable aspect ratio."
@@ -12,7 +12,7 @@ rom_sha256 = "abfb74c94c07808d368139db2e875cd91608f95e4ab892ac9b9d0442214c7198"
 [[feature]]
 id = "widescreen"
 name = "Adaptive widescreen"
-description = "Reveal more of the level and move the HUD toward the edges. Menus keep their original framing."
+description = "Reveal more of the level, retain objects in the expanded view, and move the HUD toward the edges. Menus keep their original framing."
 group = "Video"
 channel = "experimental"
 default_enabled = false

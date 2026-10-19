@@ -1,2 +1,8 @@
 # Virtual Boy Wario Land (Japan, USA), CRC32 133E9372.
 # Discover code from cartridge vectors and mechanically resolved references.
+
+[functions]
+# Original object-handler table at FFF0E418 points to this MOV/JAL/JR arm.
+# Observed in room 111 with matching interpreter CPU/device/video/audio state.
+# Cartridge SHA256 abfb74c94c07808d368139db2e875cd91608f95e4ab892ac9b9d0442214c7198.
+seeds = ["0xFFF8255E"]

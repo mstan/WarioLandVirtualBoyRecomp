@@ -1,11 +1,10 @@
 # Optional color and adaptive widescreen
 
-The owner accepted this milestone as complete for now on 2026-09-13. **Color
-and widescreen remain experimental**, including in the package manifests and
-shared launcher. Color needs further art direction and campaign coverage;
-widescreen has held up better in the tested scenes, with the native entity
-activation and scene-coverage limits described below. Future refinement is
-separate from this completed milestone.
+The October 2026 pass extends the earlier accepted milestone with a culling
+fix in widescreen 0.1.1 and broader room-loader coverage. **Color and widescreen
+remain experimental**. Color needs further art direction and campaign review.
+The [current coverage record](COVERAGE-20261018.md) separates the new tests from
+the historical validation below.
 
 Both features use the existing recomp-ui Mods menu, default off, and can be
 selected independently. Build packages with the game, then use
@@ -108,20 +107,31 @@ coordinates are transparent. The presentation camera stays within the level
 bounds where possible and centers a room narrower than the selected view.
 HUD sections anchor left, center and right; eye parallax is preserved.
 
-The original CPU, collision camera, object activation and input behavior are
-unchanged. Submitted objects and affine hazards can appear in the expanded
-margins. Entities culled before the original game submits them are not
-reconstructed, so native activation limits can still produce pop-in. No claim
-is made that all campaign scenes support expansion; unknown layouts retain
-native width.
+Widescreen 0.1.1 extends 22 verified original camera-relative visibility and
+lifetime branch predicates. Each rule guards the original branch address and
+instruction word; unrelated timer constants are untouched. Both native code
+and the interpreter use the same predicate rules, preserving the original PSW
+and branch cycle cost. The ROM file and generated instruction operands remain
+unchanged. Collision and movement continue through the original game routines.
 
-Tracked as [issue #1: objects still cull at the original view bounds](https://github.com/mstan/WarioLandVirtualBoyRecomp/issues/1).
-The owner explicitly deferred investigation and implementation beyond this
-completed milestone.
+Fixed aspect modes select deterministic simulation bounds at startup. Adaptive
+uses the supported maximum width of 2048 for entity bounds, while presentation
+follows the window; resizing does not renegotiate simulation bounds. Extra
+width is allowed on both sides to cover camera clamping at level edges. Rules
+are active only in recognized gameplay scene IDs, and switching widescreen off
+restores original bounds. Full signed OBJ positions and per-eye parallax avoid
+the original coordinate-wrap seam in widened views.
+
+This automatically fixes the original-width pop-in addressed by
+[issue #1](https://github.com/mstan/WarioLandVirtualBoyRecomp/issues/1) when the
+existing widescreen feature is enabled. The owner authorized the previously
+deferred fix for this pass. There is no separate culling toggle. Untested
+scenes and unrecognized layouts still require review; unknown layouts retain
+native width. No cross-build or multiplayer compatibility is claimed.
 
 ![The shared Mods menu and aspect control](launcher-widescreen.png)
 
-## Validation
+## Historical validation before the October culling fix
 
 The initial implementation's compact record is
 [enhancements-summary.json](enhancements-summary.json). Color 0.1.1 has a newer
@@ -154,7 +164,7 @@ Tested developer executable (Release optimization, TCP/trace enabled):
 `7ff6b01ae2bebedca02eff6b0dcf81dd69808b6726c687815b93a15f912e2854`.
 Framework revision: `1dac7603074cf8d69f7ce96ff84936ee9d2257f4`.
 
-Current packages:
+Historical package hashes for that earlier validation:
 
 - Color 0.1.2: `298df1fa1c03390c712889516cb88dc1c72675e6647c36cb651306c8dcab1bed`.
 - Widescreen 0.1.0: `bffb2a80ac9cd0d5c12ea81ab6eaf3ab965795e3e5ce016bee9723df29c6e0b2`.
@@ -171,7 +181,7 @@ available as the baseline and use fresh output directories:
 python tools/validate_enhancements.py --baseline build/vbrecomp/runtime/WarioLandVirtualBoyRecomp.exe --route tests/torch-bat-route.json --aspect 32:9 --out validation/enhancements-new
 python tools/check_color_art.py --renders validation/enhancements-new --out validation/enhancements-new/art-checks.json
 python tools/validate_enhanced_settings.py --out validation/enhanced-settings-new
-python tools/validate_enhanced_window.py --framework vbrecomp --exe build-enhanced/vbrecomp/runtime/WarioLandVirtualBoyRecomp.exe --rom roms/wario_land.vb --route tests/gameplay-route.json --color-package build-enhanced/mod-packages/wario-land-color-0.1.2.vbmod --widescreen-package build-enhanced/mod-packages/wario-land-widescreen-0.1.0.vbmod --stereo --out validation/enhanced-window-new --launcher
+python tools/validate_enhanced_window.py --framework vbrecomp --exe build-enhanced/vbrecomp/runtime/WarioLandVirtualBoyRecomp.exe --rom roms/wario_land.vb --route tests/gameplay-route.json --color-package build-enhanced/mod-packages/wario-land-color-0.1.2.vbmod --widescreen-package build-enhanced/mod-packages/wario-land-widescreen-0.1.1.vbmod --stereo --out validation/enhanced-window-new --launcher
 python tools/validate-ui.py --exe build-enhanced/vbrecomp/runtime/WarioLandVirtualBoyRecomp.exe --rom roms/wario_land.vb --enhancements --out validation/launcher-enhanced-new
 ```
 
