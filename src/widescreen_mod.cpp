@@ -4,6 +4,7 @@
 #include "cpu_state.h"
 #include "stub_abort.h"
 #include "v810_interpreter.h"
+#include "savestate.h"
 #include "streamed_cells.h"
 #include <array>
 #include <algorithm>
@@ -224,7 +225,10 @@ VB_MOD_CONSTRUCTOR(register_widescreen) {
     if(!vb_mod_register_reset_callback(reset_entities))
         vb_stub_abort_simple("Wario entity-bound policy registration failed",0);
     vb_viewport_track();
-    if (!vb_viewport_track_extra(sizeof(Snapshot), capture) || !vb_memory_register_write_observer(observe))
+    // Captured rows restore the first image; subsequent captures also need
+    // the live guest descriptor addresses. Render-call pointers stay derived.
+    if (!vb_state_register_presentation("wario-land.streamed-descriptors.v1",descriptors.data(),descriptors.size()*sizeof(uint32_t))
+        || !vb_viewport_track_extra(sizeof(Snapshot), capture) || !vb_memory_register_write_observer(observe))
         vb_stub_abort_simple("Wario presentation capture registration failed", 0);
     vb_mod_register_exclusive_plugin("wario-land.adaptive-view", "video.viewport", activate);
 }
