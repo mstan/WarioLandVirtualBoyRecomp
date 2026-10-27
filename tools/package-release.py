@@ -8,6 +8,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import tomllib
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -56,12 +57,35 @@ for name, tree in [('vbrecomp', args.framework), ('recomp-ui', args.ui)]:
     if git(ROOT, 'rev-parse', f'HEAD:{name}') != git(tree, 'rev-parse', 'HEAD'):
         raise SystemExit(f'Build dependency does not match committed pin: {name}')
 
+# Ship the same optional data packages used by the qualified enhanced build.
+# Validate source contents and defaults before copying any package into a release.
+packages = []
+for directory in sorted((ROOT / 'mods').iterdir()):
+    if not directory.is_dir():
+        continue
+    manifest = tomllib.loads((directory / 'manifest.toml').read_text(encoding='utf-8'))
+    if any(feature.get('default_enabled', False) for feature in manifest['feature']):
+        raise SystemExit('Bundled enhancements must remain opt-in')
+    package = args.build / 'mod-packages' / f"{manifest['id']}-{manifest['version']}.vbmod"
+    expected = {path.relative_to(directory).as_posix(): path
+                for path in directory.rglob('*') if path.is_file()}
+    with zipfile.ZipFile(package) as archive:
+        if set(archive.namelist()) != set(expected) or any(
+            archive.read(name) != path.read_bytes() for name, path in expected.items()
+        ):
+            raise SystemExit(f'Rebuild the enhancement package: {package.name}')
+    packages.append(package)
+info['optional_mods'] = [{'file': path.name, 'sha256': sha(path), 'default_enabled': False}
+                         for path in packages]
+
 with tempfile.TemporaryDirectory(prefix='wario-land-release-', dir=args.out) as temp:
     stage = Path(temp).resolve()
     if not stage.is_relative_to(args.out) or stage == args.out:
         raise SystemExit('Unexpected packaging staging directory')
     shutil.copy2(exe, stage / exe.name)
     shutil.copytree(exe.parent / 'assets', stage / 'assets')
+    for package in packages:
+        shutil.copy2(package, stage / package.name)
     licenses = stage / 'licenses'
     shutil.copytree(ROOT / 'assets/licenses', licenses)
     for source, dest in [(ROOT / 'LICENSE.md', 'project.txt'),
@@ -93,7 +117,9 @@ with tempfile.TemporaryDirectory(prefix='wario-land-release-', dir=args.out) as 
     (stage / 'README.txt').write_text('Wario Land Recompiled ' + info['version'] + '\n\n'
         'Extract the entire ZIP. Run WarioLandVirtualBoyRecomp.exe, select your\n'
         'own extracted Wario Land .vb cartridge, and press Play. No ROM included.\n'
-        'Stock red graphics and original aspect ratio. No enhancements bundled.\n'
+        'Stock red graphics and original aspect ratio are the defaults.\n'
+        'Optional Full color and Adaptive widescreen packages are included.\n'
+        'In Mods, install the included .vbmod files and enable the desired features.\n'
         'Keyboard: arrows, WASD, X/Z, Q/E, Enter/Right Shift. Escape: settings.\n'
         'Keep vbrecomp.cfg, saves/ and mods/ when updating. See README.md.\n')
     archive = args.out / 'WarioLandVirtualBoyRecomp-windows-x64.zip'
