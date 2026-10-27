@@ -8,8 +8,9 @@ The default preserves the original red graphics, 384 x 224 view, gameplay and
 audio. Optional **Full color** and **Adaptive widescreen** packages are available
 in the shared launcher's Mods menu. Both are experimental and default off.
 
-Version **0.1.2** includes the widescreen entity-culling fix and a corrected
-assisted coverage profile that isolates stage assets and records transitions. Color remains an early art pass with
+Version **0.1.3** reduces rendering, color and rewind overhead and fixes
+restoring streamed widescreen content after a fresh launch. Both optional
+enhancement packages are included in the ZIP. Color remains an early art pass with
 incomplete campaign coverage. Both enhancements remain experimental; see the
 [October coverage record](docs/COVERAGE-20261018.md) for the tested scope.
 
