@@ -24,6 +24,17 @@ target_compile_definitions(vb-runtime PRIVATE
     VB_GAME_CRC32=0x133E9372u)
 set_target_properties(vb-runtime PROPERTIES OUTPUT_NAME WarioLandVirtualBoyRecomp)
 target_sources(vb-runtime PRIVATE src/color_mod.cpp src/widescreen_mod.cpp)
+if(BUILD_TESTING)
+    add_executable(wario-material-colors-test tests/material_colors_test.cpp)
+    target_include_directories(wario-material-colors-test PRIVATE src "${VBRECOMP_ROOT}/runtime/include")
+    target_compile_features(wario-material-colors-test PRIVATE cxx_std_17)
+    if(MSVC)
+        target_compile_options(wario-material-colors-test PRIVATE /UNDEBUG)
+    else()
+        target_compile_options(wario-material-colors-test PRIVATE -UNDEBUG)
+    endif()
+    add_test(NAME wario-material-colors COMMAND wario-material-colors-test)
+endif()
 find_package(Python3 COMPONENTS Interpreter REQUIRED)
 add_custom_target(wario-land-mods ALL
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/build_mods.py"
