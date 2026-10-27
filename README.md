@@ -24,9 +24,9 @@ Requirements: Windows x64, Git, Python 3.11+, and MSYS2 at `C:\msys64` with
 MinGW GCC, CMake, Ninja and SDL2. Initialize the pinned dependencies with
 `git submodule update --init --recursive`.
 
-This private project pins its Wario-specific framework revision in the private
-`mstan/WarioLandVirtualBoyRecomp-vbrecomp` companion repository. Cloning requires
-access to both repositories; recomp-ui uses its published upstream revision.
+This private project pins the shared public `mstan/vbrecomp` framework used by
+Zero Racers. The game repository requires access; the framework and recomp-ui
+dependencies use their published upstream revisions.
 
 ```powershell
 git clone --recurse-submodules git@github.com:mstan/WarioLandVirtualBoyRecomp.git

@@ -24,6 +24,8 @@ target_compile_definitions(vb-runtime PRIVATE
     VB_GAME_CRC32=0x133E9372u)
 set_target_properties(vb-runtime PROPERTIES OUTPUT_NAME WarioLandVirtualBoyRecomp)
 target_sources(vb-runtime PRIVATE src/color_mod.cpp src/widescreen_mod.cpp)
+vb_state_add_identity(vb-runtime src/color_mod.cpp src/widescreen_mod.cpp
+    src/material_colors.h src/streamed_cells.h)
 if(BUILD_TESTING)
     add_executable(wario-material-colors-test tests/material_colors_test.cpp)
     target_include_directories(wario-material-colors-test PRIVATE src "${VBRECOMP_ROOT}/runtime/include")
