@@ -4,6 +4,7 @@
 #include "cpu_state.h"
 #include "stub_abort.h"
 #include "v810_interpreter.h"
+#include "streamed_cells.h"
 #include <array>
 #include <algorithm>
 #include <cstdint>
@@ -148,20 +149,9 @@ void capture(uint8_t* destination, unsigned size) {
         layer.valid = 1;
     }
 }
-struct OutsideContext { const Snapshot* snapshot; unsigned map; } contexts[32];
+wario_view::Cells contexts[32];
 int outside_cell(int x, int y, uint16_t* cell, void* opaque) {
-    const auto& context = *static_cast<OutsideContext*>(opaque);
-    const auto& layer = context.snapshot->layers[context.map];
-    if (!layer.valid || x < 0 || y < 0) return 0;
-    const unsigned tx = unsigned(x) / 8, ty = unsigned(y) / 8, unit = layer.unit;
-    if (tx >= unsigned(layer.columns) * unit || ty >= unsigned(layer.rows) * unit) return 0;
-    const auto* layout = layer.data_size ? context.snapshot->data + layer.data_offset
-        : bytes(layer.layout, unsigned(layer.columns) * layer.rows);
-    if (!layout) return 0;
-    const unsigned block = layout[(ty / unit) * layer.columns + tx / unit];
-    const auto* original = bytes(layer.cells + 2 * (block * unit * unit + (ty % unit) * unit + tx % unit), 2);
-    if (!original) return 0;
-    *cell = word(original); return 1;
+    return static_cast<const wario_view::Cells*>(opaque)->sample(x,y,cell);
 }
 int classify(const VbViewportScene* scene, void*) {
     if (scene->extra_size != sizeof(Snapshot)) return 0;
@@ -204,7 +194,12 @@ void arrange(const VbViewportScene* scene, int, int width, VbViewportLayout* lay
         if (!(w[0] & 0xc000) || (w[0] & 0x3000)) continue;
         const unsigned map = w[0] & 15;
         if (map < 9 && w[7] >= 383 && snapshot->layers[map].valid) {
-            contexts[i] = {snapshot, map};
+            const auto& layer=snapshot->layers[map];
+            contexts[i] = {
+                layer.data_size ? snapshot->data+layer.data_offset
+                    : bytes(layer.layout,unsigned(layer.columns)*layer.rows),
+                bytes(layer.cells,256*layer.unit*layer.unit*2),
+                layer.columns,layer.rows,layer.unit};
             layout->worlds[i].outside_cell = outside_cell;
             layout->worlds[i].outside_cell_context = contexts + i;
         }
