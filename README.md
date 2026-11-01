@@ -1,5 +1,9 @@
 # Virtual Boy Wario Land Recompiled
 
+New settings default to **4x internal resolution**. Existing saved settings keep
+your choices. Enhanced internal resolution currently applies to stock graphics;
+optional color and widescreen presentation retains native resolution.
+
 A native Windows recompilation of **Virtual Boy Wario Land**, built with
 [vbrecomp](https://github.com/mstan/vbrecomp) and the same
 [recomp-ui](https://github.com/mstan/recomp-ui) launcher as Zero Racers.

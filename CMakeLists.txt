@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(WarioLandVirtualBoyRecomp VERSION 0.1.3 LANGUAGES C CXX)
+project(WarioLandVirtualBoyRecomp VERSION 0.1.4 LANGUAGES C CXX)
 include(CTest)
 set(VBRECOMP_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/vbrecomp" CACHE PATH "vbrecomp checkout")
 set(RECOMP_UI_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/recomp-ui" CACHE PATH "recomp-ui checkout")
@@ -17,6 +17,7 @@ if(WARIO_LAND_UI)
 endif()
 add_subdirectory("${VBRECOMP_ROOT}" vbrecomp)
 target_compile_definitions(vb-runtime PRIVATE
+    VB_GAME_DEFAULT_INTERNAL_SCALE=4
     VB_BRANCH_OVERRIDES=1
     VB_GAME_ID="wario-land"
     VB_GAME_TITLE="Virtual Boy Wario Land Recompiled"

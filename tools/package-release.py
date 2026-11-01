@@ -52,6 +52,7 @@ info = {'version': (ROOT / 'VERSION').read_text().strip(),
         'ui_commit': git(args.ui, 'rev-parse', 'HEAD'),
         'configuration': 'Release, recomp-ui, hybrid fallback, TCP/CPU trace disabled',
         'executable_sha256': sha(exe),
+        'default_internal_resolution': 4,
         'stock_presentation': True}
 for name, tree in [('vbrecomp', args.framework), ('recomp-ui', args.ui)]:
     if git(ROOT, 'rev-parse', f'HEAD:{name}') != git(tree, 'rev-parse', 'HEAD'):
@@ -120,6 +121,7 @@ with tempfile.TemporaryDirectory(prefix='wario-land-release-', dir=args.out) as 
         'Stock red graphics and original aspect ratio are the defaults.\n'
         'Optional Full color and Adaptive widescreen packages are included.\n'
         'In Mods, install the included .vbmod files and enable the desired features.\n'
+        'New settings default to 4x internal resolution; existing choices are preserved.\n'
         'Keyboard: arrows, WASD, X/Z, Q/E, Enter/Right Shift. Escape: settings.\n'
         'Keep vbrecomp.cfg, saves/ and mods/ when updating. See README.md.\n')
     archive = args.out / 'WarioLandVirtualBoyRecomp-windows-x64.zip'
