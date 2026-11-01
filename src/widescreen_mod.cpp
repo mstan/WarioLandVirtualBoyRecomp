@@ -218,7 +218,7 @@ void activate() {
     // Fixed simulation bounds: adaptive covers its supported maximum rather
     // than making guest activation depend on a local host-window resize.
     extend_entities(!std::strcmp(aspect,"adaptive") ? VB_VIEWPORT_MAX_WIDTH : ((224*n/9)&~1u));
-    if (!vb_viewport_register("wario-land.adaptive-view", n, 9, !std::strcmp(aspect, "adaptive"), classify, arrange, nullptr))
+    if (!vb_viewport_register_row_local("wario-land.adaptive-view", n, 9, !std::strcmp(aspect, "adaptive"), classify, arrange, nullptr))
         vb_stub_abort_simple("Wario viewport registration failed", 0);
 }
 VB_MOD_CONSTRUCTOR(register_widescreen) {

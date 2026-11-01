@@ -42,7 +42,7 @@ void activate() {
         }
     }
     prepared.rebuild(palette);
-    vb_renderer_register("wario-land.full-color", render, nullptr);
+    vb_renderer_register_local_pixels("wario-land.full-color", render, nullptr);
 }
 VB_MOD_CONSTRUCTOR(register_color) {
     vb_renderer_track_texels();
