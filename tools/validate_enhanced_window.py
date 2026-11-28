@@ -12,6 +12,7 @@ import sys
 import time
 
 p=argparse.ArgumentParser(description=__doc__)
+p.add_argument('--authorized-window-input', action='store_true')
 for name in ('exe','rom','framework','route','out'): p.add_argument('--'+name,type=Path,required=True)
 p.add_argument('--color-package',type=Path)
 p.add_argument('--widescreen-package',type=Path)
@@ -19,9 +20,11 @@ p.add_argument('--stereo',action='store_true')
 p.add_argument('--launcher',action='store_true')
 p.add_argument('--input-save',type=Path,help='Private source save copied into this test profile')
 p.add_argument('--port',type=int,default=4570)
-args=p.parse_args();out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
+args=p.parse_args()
+if not args.authorized_window_input: p.error('Explicit owner window-input authorization required')
+out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
 sys.path.insert(0,str(args.framework.resolve()/'tools'))
-from debug_client import DebugClient
+from test_session import TestSession
 from _imgio import load_png
 
 user=ctypes.WinDLL('user32',use_last_error=True)
@@ -58,7 +61,6 @@ assets=args.exe.parent/'assets'
 if assets.exists(): shutil.copytree(assets,out/'assets',dirs_exist_ok=True)
 (out/'settings.cfg').write_text('scale 2\nsource 1\naudio 0\nfullscreen 0\nfilter 0\n')
 environment={k:v for k,v in os.environ.items() if not k.startswith('VBRECOMP_')}
-startup=subprocess.STARTUPINFO();startup.dwFlags=subprocess.STARTF_USESHOWWINDOW;startup.wShowWindow=0
 extra=['--execution','native']
 if args.stereo:extra+=['--stereo']
 if args.launcher:environment['LNG_SCRIPT']='wait:40;click:980,818;wait:30'
@@ -69,24 +71,19 @@ if args.input_save:
     save=out/'saves/wario-land.sav';save.parent.mkdir(exist_ok=True)
     shutil.copy2(args.input_save,save)
 else:extra+=['--no-save']
-process=subprocess.Popen([str(exe),'--rom',str(args.rom.resolve()),'--launcher' if args.launcher else '--no-launcher',*extra,'--paused',
-    '--config',str(out/'settings.cfg'),'--mods-dir',str(out/'mods'),'--port',str(args.port)],
-    cwd=out,env=environment,startupinfo=startup,creationflags=subprocess.CREATE_NO_WINDOW,
-    stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
-client=None;report={'passed':False,'checks':[],'runtime_sha256':hashlib.sha256(exe.read_bytes()).hexdigest()}
+session=TestSession([str(exe),'--rom',str(args.rom.resolve()),'--launcher' if args.launcher else '--no-launcher',*extra,'--paused',
+    '--config',str(out/'settings.cfg'),'--mods-dir',str(out/'mods'),'--port',str(args.port)], out, args.port, environment)
+process=session.process
+client=session.client;report={'passed':False,'checks':[],'runtime_sha256':hashlib.sha256(exe.read_bytes()).hexdigest()}
 if args.color_package:report['color_sha256']=hashlib.sha256(args.color_package.read_bytes()).hexdigest()
 if args.widescreen_package:report['widescreen_sha256']=hashlib.sha256(args.widescreen_package.read_bytes()).hexdigest()
 try:
-    deadline=time.monotonic()+15;hwnd=None
-    while time.monotonic()<deadline:
+    hwnd=None
+    while hwnd is None:
         if process.poll() is not None: raise RuntimeError('window process exited during startup')
         hwnd=window_for(process.pid)
         if hwnd: user.SetWindowPos(hwnd,None,-20000,-20000,0,0,0x0015)
-        if client is None:
-            try: client=DebugClient(args.port)
-            except OSError: pass
-        if client and hwnd: break
-        time.sleep(.03)
+        else: time.sleep(.03)
     if not client or not hwnd: raise RuntimeError('window or debugger unavailable')
     if args.input_save:
         initial=bytes.fromhex(client.command('read_ram',addr=0x06000000,len=65536)['hex'])
@@ -167,12 +164,8 @@ try:
 except Exception as exc:
     report['error']=repr(exc)
 finally:
-    if client:
-        try: client.command('quit')
-        except Exception: pass
-        client.close()
-    try: _,err=process.communicate(timeout=5)
-    except subprocess.TimeoutExpired: process.terminate();_,err=process.communicate(timeout=5)
+    session.close()
+    err=(out/'stderr.log').read_bytes()
     report['exit']=process.returncode
     if process.returncode: report['passed']=False;report['crash']=err.decode(errors='replace')[-4000:]
 if report['passed'] and args.input_save:
