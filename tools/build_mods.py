@@ -26,6 +26,8 @@ def main():
         if args.runtime:
             args.runtime.mkdir(parents=True, exist_ok=True)
             shutil.copy2(package, args.runtime / package.name)
+            if any(feature.get('default_enabled', False) for feature in manifest['feature']):
+                shutil.copytree(directory, args.runtime / 'mods/packages' / manifest['id'] / manifest['version'], dirs_exist_ok=True)
         print(package)
 
 

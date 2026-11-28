@@ -44,7 +44,7 @@ def main():
     from cosim import Runner
     report = []
     with Runner(args.exe, args.rom, 'native', args.port, out / 'runner') as r:
-        r.client.socket.settimeout(60)
+        r.client.socket.settimeout(None)
         route = []
         elapsed = 0
         for step in json.loads(args.route.read_text()):

@@ -46,7 +46,7 @@ def main():
     try:
         with Runner(args.baseline,rom,'native',args.port,out/'baseline') as base, \
              Runner(args.exe,rom,'native',args.port+1,out/'enhanced',extra=extra) as view:
-            for r in (base,view):r.client.socket.settimeout(60)
+            for r in (base,view):r.client.socket.settimeout(None)
             if args.aspect=='adaptive':view.client.command('viewport_state',window_width=2100,window_height=900)
             frame=0
             for step in json.loads(args.route.read_text()):
