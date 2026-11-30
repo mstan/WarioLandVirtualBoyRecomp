@@ -61,7 +61,7 @@ assets=args.exe.parent/'assets'
 if assets.exists(): shutil.copytree(assets,out/'assets',dirs_exist_ok=True)
 (out/'settings.cfg').write_text('scale 2\nsource 1\naudio 0\nfullscreen 0\nfilter 0\n')
 environment={k:v for k,v in os.environ.items() if not k.startswith('VBRECOMP_')}
-extra=['--execution','native']
+extra=[]
 if args.stereo:extra+=['--stereo']
 if args.launcher:environment['LNG_SCRIPT']='wait:40;click:980,818;wait:30'
 for package,feature in ((args.color_package,'wario-land-color:color'),
