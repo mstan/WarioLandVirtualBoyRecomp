@@ -4,19 +4,18 @@ New settings default to **4x internal resolution**. Existing saved settings keep
 your choices. Enhanced internal resolution currently applies to stock graphics;
 optional color and widescreen presentation retains native resolution.
 
-A native Windows recompilation of **Virtual Boy Wario Land**, built with
+A native recompilation of **Virtual Boy Wario Land**, built with
 [vbrecomp](https://github.com/mstan/vbrecomp) and the same
 [recomp-ui](https://github.com/mstan/recomp-ui) launcher as Zero Racers.
 
-The original red graphics, gameplay and audio are preserved. **Adaptive
-widescreen** is enabled by default; turn it off for the native 384 x 224 view.
-Optional **Full color** is disabled by default. Both packages are available
-in the shared launcher's Mods menu and remain experimental.
+The original red graphics, gameplay and audio are preserved. **Widescreen**
+is on by default with **Fit to screen**; turn it off for the native 384x224 view.
+Optional **Full color** is off by default and remains an early art pass.
+Both choices are available in the shared launcher's Mods page.
 
 Release **0.1.3** reduced rendering, color and rewind overhead and fixed
-restoring streamed widescreen content after a fresh launch. Both optional
-enhancement packages are included in the ZIP. Color remains an early art pass with
-incomplete campaign coverage. Both enhancements remain experimental; see the
+restoring streamed widescreen content after a fresh launch. Both presentation choices are available from the launcher. Color remains an early art pass with
+incomplete campaign coverage. Color remains experimental; see the
 [October coverage record](docs/COVERAGE-20261018.md) for the tested scope.
 
 <p>
@@ -28,7 +27,7 @@ incomplete campaign coverage. Both enhancements remain experimental; see the
 
 Requirements: Python 3.11+, CMake, Ninja, a C/C++ compiler and SDL2 development
 files. On Windows use native MinGW tools from PowerShell. Linux and macOS use
-the same engine driver; see [the title-build guide](vbrecomp/docs/TITLE_BUILD.md)
+the same engine driver; see [the title-build guide](https://github.com/mstan/vbrecomp/blob/master/docs/TITLE_BUILD.md)
 for platform setup. Initialize the pinned dependencies first:
 
 ```powershell
@@ -64,8 +63,12 @@ and audio settings, and Mods. Select **Browse For ROM** if needed, then press
 Choose color and widescreen in Mods; their selections are independent and
 saved. Adaptive follows the window, while fixed `16:9`, `21:9` and `32:9` are
 also available. Menus retain their original framing. Turning Widescreen off
-restores the native view. Packages can also be installed from beside the
-program through **Mods > Install Mod**. To isolate a play session, pass the
+restores the native view. **Display** provides Single eye, Stacked, Red/cyan
+anaglyph and Side by side on every title. Single eye is the default; anaglyph
+uses red-left/cyan-right glasses. Stock single-eye, stacked and side-by-side
+views use the GPU raster at the selected scale when available. Anaglyph uses
+native composition; custom color and Widescreen callbacks retain their native
+presentation paths. Additional packages use **Mods > Install Mod**. To isolate a play session, pass the
 runtime `--config <settings-file>`, `--mods-dir <directory>` and `--save <file>`
 paths explicitly.
 
@@ -115,6 +118,6 @@ python vbrecomp/tools/build_game.py --game-root . --rom 'C:/Games/wario_land.vb'
 The older route and coverage records describe the scope accepted at those
 revisions; they are not extra gates for ordinary player builds. See
 [validation results](docs/VALIDATION.md), [the October coverage record](docs/COVERAGE-20261018.md)
-and the engine's [development parity guide](vbrecomp/docs/PARITY.md). Shared
+and the engine's [development parity guide](https://github.com/mstan/vbrecomp/blob/master/docs/PARITY.md). Shared
 cartridge/runtime support belongs in the engine; the title supplies data and
 its own hook bodies. See [LICENSE.md](LICENSE.md) for licensing.

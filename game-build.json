@@ -18,6 +18,20 @@
     "src/material_colors.h",
     "src/streamed_cells.h"
   ],
-  "ui_option": "WARIO_LAND_UI",
-  "branch_rules": true
+  "branch_rules": true,
+  "widescreen": {
+    "package": "wario-land-widescreen",
+    "version": "0.1.1",
+    "description": "Show original level artwork and keep entities active in the wider view."
+  },
+  "tests": [
+    {
+      "name": "wario-material-colors",
+      "sources": ["tests/material_colors_test.cpp"]
+    },
+    {
+      "name": "wario-streamed-cells",
+      "sources": ["tests/streamed_cells_test.cpp"]
+    }
+  ]
 }

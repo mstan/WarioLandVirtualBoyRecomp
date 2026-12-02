@@ -1,13 +1,16 @@
-# Optional color and adaptive widescreen
+# Color and Widescreen
+
+Build, packaging and runtime diagnostics live in the shared engine. This document retains title data formats and historical coverage. See the [shared build guide](https://github.com/mstan/vbrecomp/blob/master/docs/TITLE_BUILD.md); input routes remain under `tests/`.
 
 The October 2026 pass extends the earlier accepted milestone with a culling
-fix in widescreen 0.1.1 and broader room-loader coverage. **Color and widescreen
-remain experimental**. Color needs further art direction and campaign review.
+fix in Widescreen 0.1.1 and broader room-loader coverage. Color remains
+experimental and needs further art direction and campaign review. Widescreen
+now uses the engine feature with title-specific projection and entity hooks.
 The [current coverage record](COVERAGE-20261018.md) separates the new tests from
 the historical validation below.
 
 Both features use the existing recomp-ui Mods menu and can be selected
-independently. The shared build driver packs and stages them beside the game:
+independently. The engine owns feature catalogs, mod packing and staging:
 
 ```powershell
 python vbrecomp/tools/build_game.py --game-root . --rom 'C:/Games/wario_land.vb'
@@ -46,13 +49,6 @@ the list pointer at `1010`, into `28D8`; `FFF3102C` copies selected tiles into
 CHR slots 0..63. Captured banks include animation variants. A diagnostic
 comparison matched the live CHR gather list in 77 of 83 dense gameplay
 captures; six fall between list updates and the corresponding CHR copy.
-
-`tools/explore_video.py` captures source attribution and native banks;
-`tools/render_art.py` creates private labeled atlases. `tools/author_color.py`
-uses those captures and the pose catalog to emit the committed masks. Its
-terrain and pose geometry rules are offline authoring aids, not runtime
-screen bands. The engine build driver uses `vbrecomp/tools/pack_mod.py`
-to produce deterministic packages.
 
 Color 0.1.1 adds authored pilot, fuselage, wings and undercarriage regions from
 both original airplane maps, plus the propeller animation. The first version
@@ -182,15 +178,6 @@ validation; the prior real-window, save and runtime CTest results still apply.
 To reproduce with native Windows Python, keep the validated stock executable
 available as the baseline and use fresh output directories:
 
-```powershell
-python vbrecomp/tools/build_game.py --game-root . --rom 'C:/Games/wario_land.vb' --build build-enhanced --development
-python tools/validate_enhancements.py --baseline build/vbrecomp/runtime/WarioLandVirtualBoyRecomp.exe --route tests/torch-bat-route.json --aspect 32:9 --out validation/enhancements-new
-python tools/check_color_art.py --renders validation/enhancements-new --out validation/enhancements-new/art-checks.json
-python tools/validate_enhanced_settings.py --out validation/enhanced-settings-new
-python tools/validate_enhanced_window.py --framework vbrecomp --exe build-enhanced/vbrecomp/runtime/WarioLandVirtualBoyRecomp.exe --rom roms/wario_land.vb --route tests/gameplay-route.json --color-package build-enhanced/mod-packages/wario-land-color-0.1.2.vbmod --widescreen-package build-enhanced/mod-packages/wario-land-widescreen-0.1.1.vbmod --stereo --out validation/enhanced-window-new --launcher
-python tools/validate-ui.py --exe build-enhanced/vbrecomp/runtime/WarioLandVirtualBoyRecomp.exe --rom roms/wario_land.vb --enhancements --out validation/launcher-enhanced-new
-```
-
 The commands above record the historical developer comparison workflow;
 run them only when that specific validation is requested. A normal build uses
 the shared driver without those comparison steps. Open
@@ -202,13 +189,6 @@ version is immutable; increment its version when changing its contents.
 For an existing profile, **Mods > Install Mod** installs the new package and
 preserves other feature selections. In a running game, the shared Mods menu
 can install `wario-land-color-0.1.2.vbmod` from beside the executable.
-
-To reproduce authoring, keep the original `art-sources-01` captures and dense
-`color-animations-01` gameplay captures. Capture `tests/color-coverage-route.json`
-with `tools/explore_video.py` for the additional 97 captures: `capture_label`
-retains authoring frames between validation checkpoints. Pass all three capture
-directories to `tools/author_color.py --captures ...`, then run the
-shared build driver again to package and stage the results.
 
 `tests/torch-bat-colors.json` declares the desired flame, stone and bat colors.
 `tools/check_color_art.py` checks actual rendered RGB against those palettes
