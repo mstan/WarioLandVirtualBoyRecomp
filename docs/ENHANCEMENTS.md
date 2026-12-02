@@ -6,10 +6,15 @@ remain experimental**. Color needs further art direction and campaign review.
 The [current coverage record](COVERAGE-20261018.md) separates the new tests from
 the historical validation below.
 
-Both features use the existing recomp-ui Mods menu, default off, and can be
-selected independently. Build packages with the game, then use
-`tools/play.ps1 -Color on -Widescreen adaptive` or install the `.vbmod` files
-beside the executable from the launcher. Press Play to commit selections.
+Both features use the existing recomp-ui Mods menu and can be selected
+independently. The shared build driver packs and stages them beside the game:
+
+```powershell
+python vbrecomp/tools/build_game.py --game-root . --rom 'C:/Games/wario_land.vb'
+```
+
+Select the desired features in Mods, or use **Install Mod** for a separate
+`.vbmod` archive. Press Play to commit selections.
 Closing the launcher before Play discards that launcher's pending changes.
 
 The packages contain palette/material data and manifests. Their renderer
@@ -46,7 +51,8 @@ captures; six fall between list updates and the corresponding CHR copy.
 `tools/render_art.py` creates private labeled atlases. `tools/author_color.py`
 uses those captures and the pose catalog to emit the committed masks. Its
 terrain and pose geometry rules are offline authoring aids, not runtime
-screen bands. `tools/build_mods.py` produces deterministic packages.
+screen bands. The engine build driver uses `vbrecomp/tools/pack_mod.py`
+to produce deterministic packages.
 
 Color 0.1.1 adds authored pilot, fuselage, wings and undercarriage regions from
 both original airplane maps, plus the propeller animation. The first version
@@ -177,7 +183,7 @@ To reproduce with native Windows Python, keep the validated stock executable
 available as the baseline and use fresh output directories:
 
 ```powershell
-.\tools\build.ps1 -Build build-enhanced
+python vbrecomp/tools/build_game.py --game-root . --rom 'C:/Games/wario_land.vb' --build build-enhanced --development
 python tools/validate_enhancements.py --baseline build/vbrecomp/runtime/WarioLandVirtualBoyRecomp.exe --route tests/torch-bat-route.json --aspect 32:9 --out validation/enhancements-new
 python tools/check_color_art.py --renders validation/enhancements-new --out validation/enhancements-new/art-checks.json
 python tools/validate_enhanced_settings.py --out validation/enhanced-settings-new
@@ -185,23 +191,24 @@ python tools/validate_enhanced_window.py --framework vbrecomp --exe build-enhanc
 python tools/validate-ui.py --exe build-enhanced/vbrecomp/runtime/WarioLandVirtualBoyRecomp.exe --rom roms/wario_land.vb --enhancements --out validation/launcher-enhanced-new
 ```
 
-Use `-Build build-enhanced` on `play.ps1` to launch that build. For development
-package changes, use a fresh `-Profile` directory or increment the package
-version; an installed version is immutable. Issues: `beads-vb.5.2` (color),
-`beads-vb.5.3` (widescreen), `beads-vb.1.9` (shared VIP support), `beads-vb.5.4`
-(color coverage update), `beads-vb.5.5` (menu and bat art).
+The commands above record the historical developer comparison workflow;
+run them only when that specific validation is requested. A normal build uses
+the shared driver without those comparison steps. Open
+`build-enhanced/vbrecomp/runtime/WarioLandVirtualBoyRecomp.exe` with `--rom`
+and select the features in Mods. Use the runtime's `--config`, `--mods-dir`
+and `--save` paths for an isolated development profile. An installed package
+version is immutable; increment its version when changing its contents.
 
-For an existing profile, use `tools/play.ps1 -Build build-enhanced -Color on`
-on the next launch to install/select the new package, then press Play. Other
-feature selections are preserved. In a running game, the shared Mods menu can
-install `wario-land-color-0.1.2.vbmod` from beside the executable.
+For an existing profile, **Mods > Install Mod** installs the new package and
+preserves other feature selections. In a running game, the shared Mods menu
+can install `wario-land-color-0.1.2.vbmod` from beside the executable.
 
 To reproduce authoring, keep the original `art-sources-01` captures and dense
 `color-animations-01` gameplay captures. Capture `tests/color-coverage-route.json`
 with `tools/explore_video.py` for the additional 97 captures: `capture_label`
 retains authoring frames between validation checkpoints. Pass all three capture
-directories to `tools/author_color.py --captures ...`, then run
-`tools/build_mods.py` to package the results.
+directories to `tools/author_color.py --captures ...`, then run the
+shared build driver again to package and stage the results.
 
 `tests/torch-bat-colors.json` declares the desired flame, stone and bat colors.
 `tools/check_color_art.py` checks actual rendered RGB against those palettes

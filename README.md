@@ -8,11 +8,12 @@ A native Windows recompilation of **Virtual Boy Wario Land**, built with
 [vbrecomp](https://github.com/mstan/vbrecomp) and the same
 [recomp-ui](https://github.com/mstan/recomp-ui) launcher as Zero Racers.
 
-The default preserves the original red graphics, 384 x 224 view, gameplay and
-audio. Optional **Full color** and **Adaptive widescreen** packages are available
-in the shared launcher's Mods menu. Both are experimental and default off.
+The original red graphics, gameplay and audio are preserved. **Adaptive
+widescreen** is enabled by default; turn it off for the native 384 x 224 view.
+Optional **Full color** is disabled by default. Both packages are available
+in the shared launcher's Mods menu and remain experimental.
 
-Version **0.1.3** reduces rendering, color and rewind overhead and fixes
+Release **0.1.3** reduced rendering, color and rewind overhead and fixed
 restoring streamed widescreen content after a fresh launch. Both optional
 enhancement packages are included in the ZIP. Color remains an early art pass with
 incomplete campaign coverage. Both enhancements remain experimental; see the
@@ -23,46 +24,50 @@ incomplete campaign coverage. Both enhancements remain experimental; see the
   <img src="docs/color-widescreen.png" alt="Wario Land in color with an expanded gameplay view" width="100%">
 </p>
 
-## Build and play
+## Shared builds and play
 
-Requirements: Windows x64, Git, Python 3.11+, and MSYS2 at `C:\msys64` with
-MinGW GCC, CMake, Ninja and SDL2. Initialize the pinned dependencies with
-`git submodule update --init --recursive`.
-
-This private project pins the shared public `mstan/vbrecomp` framework used by
-Zero Racers. The game repository requires access; the framework and recomp-ui
-dependencies use their published upstream revisions.
+Requirements: Python 3.11+, CMake, Ninja, a C/C++ compiler and SDL2 development
+files. On Windows use native MinGW tools from PowerShell. Linux and macOS use
+the same engine driver; see [the title-build guide](vbrecomp/docs/TITLE_BUILD.md)
+for platform setup. Initialize the pinned dependencies first:
 
 ```powershell
 git clone --recurse-submodules git@github.com:mstan/WarioLandVirtualBoyRecomp.git
 ```
 
-```powershell
-.\tools\build.ps1 -Rom 'C:\Games\Virtual Boy Wario Land (Japan, USA).vb'
-.\tools\play.ps1 -Rom 'C:\Games\Virtual Boy Wario Land (Japan, USA).vb'
-```
-
-The scripts detect native Windows Python; `-Python` overrides its path.
-`-Toolchain`, `-Framework` and `-Ui`
-accept alternate dependency locations. Add `-Build build-release -Production`
-for a player build without the TCP debugger and CPU trace recorder.
-
-The launcher provides ROM selection, controller and keyboard configuration,
-display and audio settings, and a Mods menu. Select **Browse For ROM**, choose the extracted `.vb`
-file, then press **Play**.
-
-Enable both enhancements and open the launcher:
+From the title checkout:
 
 ```powershell
-.\tools\play.ps1 -Rom 'C:\Games\Virtual Boy Wario Land (Japan, USA).vb' -Color on -Widescreen adaptive
+python vbrecomp/tools/build_game.py --game-root . --rom 'C:/Games/wario_land.vb'
+.\build-quick\vbrecomp\runtime\WarioLandVirtualBoyRecomp.exe --rom 'C:/Games/wario_land.vb'
 ```
 
-The helper installs the built `.vbmod` packages. You can also install them from
-beside the executable using **Mods > Install Mod**. Adaptive follows the window;
-fixed `16:9`, `21:9` and `32:9` are also available. Menus retain their original
-framing. The two features can be enabled independently; selections are saved
-when you press Play. `-Color off -Widescreen off` restores stock presentation.
-Use `-Profile <directory>` for separate settings, installed mods and saves.
+The default is the engine's **quick** player profile. It verifies the original
+cartridge and generates C inside `build-quick/generated/`, reusing unchanged
+inputs. `--profile release` selects optimized player builds. `--development`
+on a quick build enables developer TCP controls and rings; player builds omit
+both. CPU-hook recording stays off unless explicitly configured for development.
+The engine owns these settings; the title does not choose a compiler profile.
+
+The engine's PowerShell adapter is `vbrecomp/tools/build_game.ps1` with
+`-GameRoot . -Rom <original.vb>`. Linux and macOS may use
+`bash vbrecomp/tools/build_game.sh` with the Python driver's arguments.
+`--build`, `--ui` and the Windows `--toolchain` select alternate locations;
+invoke a different engine checkout's driver when reviewing an engine change.
+On Linux and macOS the program has no `.exe` suffix.
+
+The build stages cover art and the mod catalog beside the program. The
+launcher provides ROM selection, controller/keyboard configuration, display
+and audio settings, and Mods. Select **Browse For ROM** if needed, then press
+**Play**. The original file stays read-only.
+
+Choose color and widescreen in Mods; their selections are independent and
+saved. Adaptive follows the window, while fixed `16:9`, `21:9` and `32:9` are
+also available. Menus retain their original framing. Turning Widescreen off
+restores the native view. Packages can also be installed from beside the
+program through **Mods > Install Mod**. To isolate a play session, pass the
+runtime `--config <settings-file>`, `--mods-dir <directory>` and `--save <file>`
+paths explicitly.
 
 Color 0.1.2 includes airplane Wario, the propeller animation, warm menu stone,
 orange torches, purple/pink bats, first-stage rock walls, steel hazards and
@@ -93,27 +98,23 @@ Build and runtime verify the cartridge identity.
 | CRC32 | `133E9372` |
 | SHA-256 | `abfb74c94c07808d368139db2e875cd91608f95e4ab892ac9b9d0442214c7198` |
 
-## Validation
+## Development and validation history
 
 The recompiler discovers cartridge code from vectors and resolved references,
-then emits C into ignored `generated/`, split at function boundaries for
-parallel compilation with lower compiler memory use. The runtime defaults to compiled native
-code with V810 instruction interpretation for missing dispatch entries and RAM
-code. Native-only validation measures generated coverage separately.
+then emits C under the selected build tree's `generated/` directory, split at
+function boundaries. Native code is the default; counted V810 interpreter
+fallback handles missing dispatch entries and RAM code before resuming native
+execution. Generated code is never committed.
 
-Prepare the independent Beetle reference once, then build with `-Oracle`:
+Developer TCP controls require a quick development build:
 
 ```powershell
-.\vbrecomp\tools\prepare-oracle.ps1 -Destination "$PWD\beetle-vb"
-.\tools\build.ps1 -Rom 'C:\Games\wario_land.vb' -Oracle beetle-vb -Python 'C:\Path\To\python.exe'
-.\tools\validate.ps1 -Rom 'C:\Games\wario_land.vb' -Out validation/boot-01 -Python 'C:\Path\To\python.exe'
+python vbrecomp/tools/build_game.py --game-root . --rom 'C:/Games/wario_land.vb' --development
 ```
 
-Use a fresh output directory for each run. `-Route` selects a committed input
-route; `-Gates` checks determinism, native/interpreter agreement and deliberate
-fault detection. `-NativeOnly` stops on uncompiled instructions. Detailed
-captures, ROMs, saves and build products remain ignored.
-
-See [validation results](docs/VALIDATION.md) for the tested routes and limits.
-The project build glue follows Zero Racers; cartridge support fixes belong in
-the shared framework. See [LICENSE.md](LICENSE.md) for licensing.
+The older route and coverage records describe the scope accepted at those
+revisions; they are not extra gates for ordinary player builds. See
+[validation results](docs/VALIDATION.md), [the October coverage record](docs/COVERAGE-20261018.md)
+and the engine's [development parity guide](vbrecomp/docs/PARITY.md). Shared
+cartridge/runtime support belongs in the engine; the title supplies data and
+its own hook bodies. See [LICENSE.md](LICENSE.md) for licensing.
