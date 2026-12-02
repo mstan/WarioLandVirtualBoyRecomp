@@ -117,3 +117,18 @@ captures, ROMs, saves and build products remain ignored.
 See [validation results](docs/VALIDATION.md) for the tested routes and limits.
 The project build glue follows Zero Racers; cartridge support fixes belong in
 the shared framework. See [LICENSE.md](LICENSE.md) for licensing.
+
+## Shared builds
+
+Build from an original cartridge using the engine's shared driver:
+
+```text
+python vbrecomp/tools/build_game.py --game-root . --rom <original.vb>
+```
+
+This command works on Windows, Linux and macOS. Quick is the default for
+local work and review; use `--profile release` for optimized player builds.
+Generated code stays in the build tree. See
+[vbrecomp title builds](vbrecomp/docs/TITLE_BUILD.md) for developer controls,
+the named LLE build and packaging. The shared driver supersedes the older
+build recipes below.
