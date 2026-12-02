@@ -1,4 +1,4 @@
-﻿cmake_minimum_required(VERSION 3.20)
+cmake_minimum_required(VERSION 3.20)
 project(WarioLandVirtualBoyRecomp VERSION 0.1.4 LANGUAGES C CXX)
 set(VBRECOMP_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/vbrecomp" CACHE PATH "vbrecomp checkout")
 include("${VBRECOMP_ROOT}/cmake/VbGame.cmake")

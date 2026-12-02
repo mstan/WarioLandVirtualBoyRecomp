@@ -1,22 +1,23 @@
 {
-    "module":  "wario_land",
-    "id":  "wario-land",
-    "title":  "Virtual Boy Wario Land Recompiled",
-    "executable":  "WarioLandVirtualBoyRecomp",
-    "sha256":  "abfb74c94c07808d368139db2e875cd91608f95e4ab892ac9b9d0442214c7198",
-    "crc32":  "0x133E9372",
-    "region":  "Japan / USA",
-    "players":  1,
-    "internal_scale":  4,
-    "cover":  "assets/boxart.tga",
-    "netplay":  false,
-    "sources":  [
-                    "src/color_mod.cpp",
-                    "src/widescreen_mod.cpp"
-                ],
-    "identity_sources":  [
-                             "src/material_colors.h",
-                             "src/streamed_cells.h"
-                         ],
-    "ui_option":  "WARIO_LAND_UI"
+  "module": "wario_land",
+  "id": "wario-land",
+  "title": "Virtual Boy Wario Land Recompiled",
+  "executable": "WarioLandVirtualBoyRecomp",
+  "sha256": "abfb74c94c07808d368139db2e875cd91608f95e4ab892ac9b9d0442214c7198",
+  "crc32": "0x133E9372",
+  "region": "Japan / USA",
+  "players": 1,
+  "internal_scale": 4,
+  "cover": "assets/boxart.tga",
+  "netplay": false,
+  "sources": [
+    "src/color_mod.cpp",
+    "src/widescreen_mod.cpp"
+  ],
+  "identity_sources": [
+    "src/material_colors.h",
+    "src/streamed_cells.h"
+  ],
+  "ui_option": "WARIO_LAND_UI",
+  "branch_rules": true
 }
