@@ -1,4 +1,5 @@
 #include "viewport.h"
+#include "presentation.h"
 #include "mod_runtime.h"
 #include "memory.h"
 #include "cpu_state.h"
@@ -209,17 +210,10 @@ void arrange(const VbViewportScene* scene, int, int width, VbViewportLayout* lay
                                  -layout->camera_shift_x, margin-layout->camera_shift_x};
     }
 }
-void activate() {
-    char aspect[32];
-    if (!vb_mod_option("aspect", aspect, sizeof(aspect))) vb_stub_abort_simple("Wario aspect option unavailable", 0);
-    const unsigned n = !std::strcmp(aspect, "32:9") ? 32 : !std::strcmp(aspect, "21:9") ? 21 : 16;
+void activate_entities(unsigned width) {
     if(!vb_mod_register_frame_callback(entity_frame))
         vb_stub_abort_simple("Wario entity frame policy registration failed",0);
-    // Fixed simulation bounds: adaptive covers its supported maximum rather
-    // than making guest activation depend on a local host-window resize.
-    extend_entities(!std::strcmp(aspect,"adaptive") ? VB_VIEWPORT_MAX_WIDTH : ((224*n/9)&~1u));
-    if (!vb_viewport_register_row_local("wario-land.adaptive-view", n, 9, !std::strcmp(aspect, "adaptive"), classify, arrange, nullptr))
-        vb_stub_abort_simple("Wario viewport registration failed", 0);
+    extend_entities(width);
 }
 VB_MOD_CONSTRUCTOR(register_widescreen) {
     if(!vb_mod_register_reset_callback(reset_entities))
@@ -230,6 +224,8 @@ VB_MOD_CONSTRUCTOR(register_widescreen) {
     if (!vb_state_register_presentation("wario-land.streamed-descriptors.v1",descriptors.data(),descriptors.size()*sizeof(uint32_t))
         || !vb_viewport_track_extra(sizeof(Snapshot), capture) || !vb_memory_register_write_observer(observe))
         vb_stub_abort_simple("Wario presentation capture registration failed", 0);
-    vb_mod_register_exclusive_plugin("wario-land.adaptive-view", "video.viewport", activate);
+    const VbWidescreenProjection projection{classify, arrange, nullptr, 1, activate_entities};
+    if (!vb_presentation_register_widescreen(&projection, "wario-land.adaptive-view"))
+        vb_stub_abort_simple("Wario projection registration failed", 0);
 }
 }

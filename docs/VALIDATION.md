@@ -1,9 +1,11 @@
 # Stock validation, September 12, 2026
 
-The stock Windows build passes native-only comparison against the independent
-Beetle VB reference through the intro and first stage. Original red graphics,
-384 x 224 presentation, guest gameplay and audio remain the defaults. No game
-enhancement or game-function replacement is installed.
+Build, packaging and runtime diagnostics live in the shared engine. This document retains title data formats and historical coverage. See the [shared build guide](https://github.com/mstan/vbrecomp/blob/master/docs/TITLE_BUILD.md); input routes remain under `tests/`.
+
+The September 2026 stock Windows revision passed comparison against the
+independent Beetle VB reference through the intro and first stage. That run
+used original red graphics and the native 384x224 view without enhancements.
+Current presentation defaults and shared build commands are in the README.
 
 ## Results
 
@@ -70,14 +72,6 @@ discovered during integration are documented in `vbrecomp/docs/WARIO_LAND.md`.
 
 From this repository, after preparing the oracle and building as described in
 the README:
-
-```powershell
-.\tools\validate.ps1 -Route tests/gameplay-route.json -NativeOnly -Out validation/native-oracle-new
-python .\vbrecomp\tools\cosim.py gates --runtime build/vbrecomp/runtime/WarioLandVirtualBoyRecomp.exe --oracle build/vbrecomp/runtime/vb-beetle.exe --rom roms/wario_land.vb --frames 10 --out validation/gates-new --port 4804
-python tools/validate-ui.py --exe build/vbrecomp/runtime/WarioLandVirtualBoyRecomp.exe --rom roms/wario_land.vb --out validation/launcher-new
-python tools/validate-window.py --framework vbrecomp --exe build/vbrecomp/runtime/WarioLandVirtualBoyRecomp.exe --rom roms/wario_land.vb --route tests/gameplay-route.json --out validation/window-new --launcher
-python tools/validate-saves.py --framework vbrecomp --exe build/vbrecomp/runtime/WarioLandVirtualBoyRecomp.exe --rom roms/wario_land.vb --route tests/gameplay-route.json --out validation/saves-new
-```
 
 Use native Windows Python and fresh output directories. The initial local build
 used `-Framework ../_wt-wario-land-vbrecomp` and
