@@ -1,123 +1,187 @@
 # Virtual Boy Wario Land Recompiled
 
-New settings default to **4x internal resolution**. Existing saved settings keep
-your choices. Enhanced internal resolution currently applies to stock graphics;
-optional color and widescreen presentation retains native resolution.
+> [!WARNING]
+> **Early preview — playtesters wanted**
+>
+> This game boots and appears to run well, but hasn’t been fully tested from start to finish.
+>
+> Build from source or [join RAID](https://discord.gg/Ad9BwSzctP) to request a playtest build.
 
-A native recompilation of **Virtual Boy Wario Land**, built with
-[vbrecomp](https://github.com/mstan/vbrecomp) and the same
-[recomp-ui](https://github.com/mstan/recomp-ui) launcher as Zero Racers.
+Play *Virtual Boy Wario Land* on a regular screen, no headset needed. Widescreen
+reveals more of every level, an optional full-color mode replaces the red
+monochrome, and the original red picture is always one click away. You supply
+your own copy of the game.
 
-The original red graphics, gameplay and audio are preserved. **Widescreen**
-is on by default with **Fit to screen**; turn it off for the native 384x224 view.
-Optional **Full color** is off by default and remains an early art pass.
-Both choices are available in the shared launcher's Mods page.
+<table>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="docs/screenshots/color-widescreen.png" width="796" alt="Wario jumping between spiked enemies in full color with an ultra-wide 32:9 view">
+      <br><strong>Full color and widescreen</strong><br>The first stage in color at 32:9.
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="docs/screenshots/widescreen.png" width="796" alt="The same stage in the original red, at 32:9">
+      <br><strong>Widescreen in the original red</strong><br>Widescreen works with or without color.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/original.png" width="384" alt="Wario standing under a rock arch in the original 384x224 red view">
+      <br><strong>Original view</strong><br>The native 384×224 red picture.
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/color-title.png" width="384" alt="The Virtual Boy Wario Land title screen in full color">
+      <br><strong>Color title screen</strong><br>Menus keep their original framing.
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="docs/screenshots/color-menu.png" width="384" alt="The castle options menu in full color, with torches and bats">
+      <br><strong>Color menus</strong><br>The options menu with warm stone, torches and bats.
+    </td>
+  </tr>
+</table>
 
-Release **0.1.3** reduced rendering, color and rewind overhead and fixed
-restoring streamed widescreen content after a fresh launch. Both presentation choices are available from the launcher. Color remains an early art pass with
-incomplete campaign coverage. Color remains experimental; see the
-[October coverage record](docs/COVERAGE-20261018.md) for the tested scope.
+All screenshots are captures of this build.
 
-<p>
-  <img src="docs/color-title.png" alt="Optional color on the Wario Land title screen" width="49%">
-  <img src="docs/color-widescreen.png" alt="Wario Land in color with an expanded gameplay view" width="100%">
+## Features
+
+Checked boxes indicate available features. Optional features are in the
+launcher's **Mods** page.
+
+| Available | Feature | What it adds |
+|:---------:|---------|--------------|
+| &#9745; | **Widescreen** | Shows more of each level, with the original level artwork. Enemies stay active across the wider view. Choose **Fit to screen**, 16:9, 21:9 or 32:9. On by default; turn it off for the native 384×224 picture. |
+| &#9745; | **Full color** | Replaces the red monochrome with a hand-authored color palette. Off by default. An early art pass: some later areas still use plain ivory. |
+| &#9745; | **Display modes** | Single eye (the default), stacked eyes, red/cyan anaglyph for 3D glasses, or side by side. |
+| &#9745; | **Higher internal resolution** | Renders the original red graphics at up to 4× for a sharper picture. |
+| &#9745; | **Save states and rewind** | Quick save and load, a save-state browser, and rewind to undo a mistake. |
+| &#9745; | **Keyboard and controller support** | Both Virtual Boy D-pads, remappable for keyboard or controller. |
+| &#9745; | **Battery saves** | Your in-game progress is saved when you close the game normally. |
+| &#9745; | **Turbo** | Hold to run faster than the original speed. |
+
+## Getting started
+
+Build the game from source with your original cartridge image.
+
+1. Install [Git](https://git-scm.com/), [Python 3.11 or newer](https://www.python.org/downloads/),
+   CMake, Ninja, a C/C++ compiler and SDL2 development files.
+   - **Windows:** install [MSYS2](https://www.msys2.org/) and run
+     `pacman -S mingw-w64-x86_64-gcc mingw-w64-x86_64-cmake mingw-w64-x86_64-ninja mingw-w64-x86_64-SDL2`.
+     Build from PowerShell with the MinGW64 binary directory on your `PATH`.
+   - **Linux:** install CMake, Ninja, GCC and your distribution's SDL2 development package.
+   - **macOS:** `brew install cmake ninja sdl2`.
+2. Clone the repository with its submodules:
+
+   ```sh
+   git clone --recurse-submodules https://github.com/mstan/WarioLandVirtualBoyRecomp.git
+   cd WarioLandVirtualBoyRecomp
+   ```
+
+3. Build with your ROM:
+
+   ```sh
+   python vbrecomp/tools/build_game.py --game-root . --rom "/path/to/Virtual Boy Wario Land (Japan, USA).vb" --profile release
+   ```
+
+   The game is `build-release/vbrecomp/runtime/WarioLandVirtualBoyRecomp.exe`
+   (no `.exe` on Linux and macOS).
+4. Open the game. Select **Browse For ROM** if the launcher asks, set up your
+   controls, choose **Widescreen** and **Full color** in **Mods**, then select
+   **Play**.
+
+### Which ROM?
+
+The build and the launcher both check the cartridge. Your ROM file is only
+read, never changed.
+
+| No-Intro name | Size | CRC32 | SHA-256 |
+|---|---|---|---|
+| Virtual Boy Wario Land (Japan, USA) | 2,097,152 bytes | `133E9372` | `abfb74c94c07808d368139db2e875cd91608f95e4ab892ac9b9d0442214c7198` |
+
+## Controls
+
+Change any of these in the launcher. Press **Esc** during play for settings.
+
+| Virtual Boy | Keyboard | Controller |
+|---|---|---|
+| Left D-pad | Arrow keys | D-pad |
+| Right D-pad | W / A / S / D | Right stick |
+| A / B | X / Z | A / B |
+| L / R | Q / E | Left / right bumper |
+| Start / Select | Enter / Right Shift | Start / Back |
+| Turbo | Tab (hold) | |
+| Quick save / load | F5 / F6 | |
+| Save-state browser | F7 | |
+| Rewind | F8 | |
+| Fullscreen | F11 or Alt+Enter | |
+
+Close the game normally to save. When updating, keep `vbrecomp.cfg`,
+`keybinds.ini`, `saves/` and `mods/` beside the program.
+
+## Reporting problems
+
+[Open an issue](https://github.com/mstan/WarioLandVirtualBoyRecomp/issues)
+with the commit you built, whether Widescreen and Full color were on, and
+steps to reproduce the problem. A screenshot and the stage you were in help a
+lot. Leave your ROM out of the attachment.
+
+<details>
+<summary>Building from source and technical details</summary>
+
+## Build details
+
+The build reads your ROM and translates the game's V810 code into C inside the
+build folder. Nothing from the ROM is stored in this repository. The pinned
+[vbrecomp](https://github.com/mstan/vbrecomp) engine provides the recompiler,
+runtime and build driver, and
+[recomp-ui](https://github.com/RetroPortingToolKit/recomp-ui) provides the
+launcher.
+
+- `--profile release` is the optimized player build. Leave it out for the
+  default `quick` profile, built in `build-quick/`, which compiles faster.
+- `--build <dir>` chooses another build folder.
+- On Windows, `vbrecomp/tools/build_game.ps1 -GameRoot . -Rom <original.vb>`
+  runs the same driver from PowerShell. On Linux and macOS,
+  `bash vbrecomp/tools/build_game.sh` takes the Python driver's arguments.
+- To keep a test session separate, start the game with `--config <file>`,
+  `--mods-dir <folder>` and `--save <file>`.
+- **Mods > Install Mod** adds extra `.vbmod` packages.
+
+See the engine's [title-build guide](https://github.com/mstan/vbrecomp/blob/master/docs/TITLE_BUILD.md)
+for platform setup, and [enhancement behavior and validation](docs/ENHANCEMENTS.md)
+for what the color and widescreen mods cover.
+
+## Repository layout
+
+| Path | Purpose |
+|------|---------|
+| `game-build.json`, `wario_land.toml` | Build and recompiler settings for this game |
+| `src/` | Color and widescreen mod code |
+| `mods/color/` | The Full color package |
+| `assets/` | Launcher cover art |
+| `tests/` | Input routes and color checks |
+| `tools/` | Color authoring tools |
+| `vbrecomp/` | Pinned engine submodule |
+| `recomp-ui/` | Pinned launcher submodule |
+
+</details>
+
+## License
+
+This project's code is released under the [MIT License](LICENSE.md).
+Third-party components retain their own licenses.
+
+The *Virtual Boy Wario Land* ROM and any data extracted from it are **not**
+in this repository and are not licensed for redistribution.
+
+---
+
+<p align="center">
+  <sub><b>R.A.I.D. — Retro AI Development</b> · a Discord for AI-assisted retro reverse-engineering, decomp &amp; recomp</sub>
 </p>
 
-## Shared builds and play
-
-Requirements: Python 3.11+, CMake, Ninja, a C/C++ compiler and SDL2 development
-files. On Windows use native MinGW tools from PowerShell. Linux and macOS use
-the same engine driver; see [the title-build guide](https://github.com/mstan/vbrecomp/blob/master/docs/TITLE_BUILD.md)
-for platform setup. Initialize the pinned dependencies first:
-
-```powershell
-git clone --recurse-submodules git@github.com:mstan/WarioLandVirtualBoyRecomp.git
-```
-
-From the title checkout:
-
-```powershell
-python vbrecomp/tools/build_game.py --game-root . --rom 'C:/Games/wario_land.vb'
-.\build-quick\vbrecomp\runtime\WarioLandVirtualBoyRecomp.exe --rom 'C:/Games/wario_land.vb'
-```
-
-The default is the engine's **quick** player profile. It verifies the original
-cartridge and generates C inside `build-quick/generated/`, reusing unchanged
-inputs. `--profile release` selects optimized player builds. `--development`
-on a quick build enables developer TCP controls and rings; player builds omit
-both. CPU-hook recording stays off unless explicitly configured for development.
-The engine owns these settings; the title does not choose a compiler profile.
-
-The engine's PowerShell adapter is `vbrecomp/tools/build_game.ps1` with
-`-GameRoot . -Rom <original.vb>`. Linux and macOS may use
-`bash vbrecomp/tools/build_game.sh` with the Python driver's arguments.
-`--build`, `--ui` and the Windows `--toolchain` select alternate locations;
-invoke a different engine checkout's driver when reviewing an engine change.
-On Linux and macOS the program has no `.exe` suffix.
-
-The build stages cover art and the mod catalog beside the program. The
-launcher provides ROM selection, controller/keyboard configuration, display
-and audio settings, and Mods. Select **Browse For ROM** if needed, then press
-**Play**. The original file stays read-only.
-
-Choose color and widescreen in Mods; their selections are independent and
-saved. Adaptive follows the window, while fixed `16:9`, `21:9` and `32:9` are
-also available. Menus retain their original framing. Turning Widescreen off
-restores the native view. **Display** provides Single eye, Stacked, Red/cyan
-anaglyph and Side by side on every title. Single eye is the default; anaglyph
-uses red-left/cyan-right glasses. Stock single-eye, stacked and side-by-side
-views use the GPU raster at the selected scale when available. Anaglyph uses
-native composition; custom color and Widescreen callbacks retain their native
-presentation paths. Additional packages use **Mods > Install Mod**. To isolate a play session, pass the
-runtime `--config <settings-file>`, `--mods-dir <directory>` and `--save <file>`
-paths explicitly.
-
-Color 0.1.2 includes airplane Wario, the propeller animation, warm menu stone,
-orange torches, purple/pink bats, first-stage rock walls, steel hazards and
-the first interior's enemy, along with captured
-normal/small Wario animation banks. Unmapped artwork uses ivory. Widescreen
-reveals original level artwork and extends verified camera-relative entity
-visibility/lifetime checks to the selected view. The fix applies automatically
-when widescreen is enabled; turning the feature off restores original bounds. See [enhancement behavior and validation](docs/ENHANCEMENTS.md)
-for the tested scope and authoring workflow.
-
-Keyboard: arrows and WASD control the two D-pads; X/Z are A/B, Q/E are L/R,
-Enter is Start and Right Shift is Select. Hold Tab for turbo. Press Escape
-for settings during play. Connected controllers have configurable defaults.
-
-Close the game normally to save. Keep `vbrecomp.cfg`, `keybinds.ini`, `saves/`
-and `mods/` when updating. The default battery file is `saves/wario-land.sav`
-beside the executable's settings file.
-
-## Supported ROM
-
-Your own ROM is required; no ROM or generated cartridge source is committed.
-Build and runtime verify the cartridge identity.
-
-| Field | Value |
-|---|---|
-| Revision | Virtual Boy Wario Land (Japan, USA) |
-| Size | 2,097,152 bytes |
-| CRC32 | `133E9372` |
-| SHA-256 | `abfb74c94c07808d368139db2e875cd91608f95e4ab892ac9b9d0442214c7198` |
-
-## Development and validation history
-
-The recompiler discovers cartridge code from vectors and resolved references,
-then emits C under the selected build tree's `generated/` directory, split at
-function boundaries. Native code is the default; counted V810 interpreter
-fallback handles missing dispatch entries and RAM code before resuming native
-execution. Generated code is never committed.
-
-Developer TCP controls require a quick development build:
-
-```powershell
-python vbrecomp/tools/build_game.py --game-root . --rom 'C:/Games/wario_land.vb' --development
-```
-
-The older route and coverage records describe the scope accepted at those
-revisions; they are not extra gates for ordinary player builds. See
-[validation results](docs/VALIDATION.md), [the October coverage record](docs/COVERAGE-20261018.md)
-and the engine's [development parity guide](https://github.com/mstan/vbrecomp/blob/master/docs/PARITY.md). Shared
-cartridge/runtime support belongs in the engine; the title supplies data and
-its own hook bodies. See [LICENSE.md](LICENSE.md) for licensing.
+<p align="center">
+  <a href="https://discord.gg/Ad9BwSzctP"><img src=".github/raid-discord.png" alt="Join the Retro AI Development (R.A.I.D.) Discord" width="200"></a>
+</p>
